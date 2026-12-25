@@ -1,0 +1,62 @@
+name: Tarefa técnica
+description: Acompanhar uma fatia ou tarefa técnica vinculada ao backlog MVP-XX.
+title: "chore: "
+labels: ["task"]
+body:
+  - type: input
+    id: mvp_ref
+    attributes:
+      label: Referência do backlog (MVP-XX) e fase
+      description: Informe o identificador no MVP_ROADMAP.md e a fase correspondente.
+      placeholder: "Ex.: MVP-04 — Fase 9 (Backend)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Objetivo e escopo
+      description: Descreva exatamente o que entra e o que fica fora desta tarefa.
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceability
+    attributes:
+      label: Rastreabilidade (RF / RN / RNF / ADR)
+      description: Liste os requisitos, regras e ADRs aplicáveis.
+      placeholder: "Ex.: RF-01..04, RN-03, ADR-006, ADR-014"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: dor
+    attributes:
+      label: Definition of Ready (DoR — 9 passos)
+      description: Confirme os itens de preparação antes de iniciar a implementação (`docs/product/MVP_ROADMAP.md`).
+      options:
+        - label: "1. Escopo & RF/US: ligada a MVP-XX, RF-XX/US-XX e critérios Dado/Quando/Então"
+        - label: "2. Regras & Rastreabilidade: RN-XX e 10 Regras Invioláveis aplicáveis explicitadas"
+        - label: "3. Dados & Contratos: tabelas/colunas/endpoints/erros já especificados"
+        - label: "4. Segurança & Privacidade: Security Gate da fase identificado (zero segredo em código)"
+        - label: "5. UX, Temas & A11y: wireframe e microcopy pt-BR definidos (quando aplicável)"
+        - label: "6. Implementação Modular: branch seguindo Git Flow e árvore oficial"
+        - label: "7. Testes Automatizados: casos positivos, negativos e de borda listados"
+        - label: "8. Revisão & CI: plano de PR com descrição clara e checklist de 5 itens"
+        - label: "9. Documentação & ADR: impacto em docs/, ADR e CHANGELOG.md sinalizado"
+
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done (DoD — 9 passos)
+      description: Marque ao concluir a entrega (`docs/product/MVP_ROADMAP.md`).
+      options:
+        - label: "1. Escopo & RF/US: 100% dos critérios atendidos, sem scope creep"
+        - label: "2. Regras & Rastreabilidade: nenhuma violação de regra; rastreabilidade atualizada"
+        - label: "3. Dados & Contratos: migração Alembic reversível e tipos TS regenerados (quando aplicável)"
+        - label: "4. Segurança & Privacidade: auth/CSRF/anti-IDOR/CSP/logs sanitizados validados"
+        - label: "5. UX, Temas & A11y: revisado em Claro e Escuro (360 px), WCAG AA, foco e reduced-motion"
+        - label: "6. Implementação Modular: código nas camadas definidas, sem dependência proibida"
+        - label: "7. Testes Automatizados: pytest em PostgreSQL real / vitest / contratos passando"
+        - label: "8. Revisão & CI: CI verde (lint, typecheck, testes, auditoria gratuita) e merge em main"
+        - label: "9. Documentação & ADR: docs/ (e ADR se houve decisão) + CHANGELOG.md atualizados em pt-BR"

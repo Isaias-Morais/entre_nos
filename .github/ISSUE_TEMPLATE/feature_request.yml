@@ -1,0 +1,64 @@
+name: Sugestão de melhoria
+description: Propor uma funcionalidade ou melhoria alinhada ao produto Entre Nós.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use este modelo para propor melhorias ou novas funcionalidades.
+        Lembre-se: o MVP do **Entre Nós** segue orçamento estrito de **R$ 0,00/mês** e privacidade por padrão.
+
+  - type: textarea
+    id: problem_goal
+    attributes:
+      label: Problema ou necessidade
+      description: Qual dor de usuário (casal à distância) ou necessidade do projeto esta proposta resolve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta de solução
+      description: Descreva o comportamento desejado de forma objetiva.
+    validations:
+      required: true
+
+  - type: input
+    id: traceability
+    attributes:
+      label: Ligação com RF / RNF / MVP-XX
+      description: Informe os IDs relacionados (ex.: RF-17, RNF-UX, MVP-14) ou indique se é proposta pós-MVP.
+      placeholder: "Ex.: RF-14, RNF-UX, MVP-11 (ou Pós-MVP)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: budget_impact
+    attributes:
+      label: Impacto no orçamento (R$ 0,00/mês)
+      description: A mudança exige algum serviço pago, cartão de crédito, Redis, SMTP ou taxa de loja?
+      options:
+        - Zero custo (100% open-source / cota gratuita existente)
+        - Aumenta consumo de cota gratuita (avaliar gatilhos 70% / 80%)
+        - Exige custo recorrente (incompatível com o MVP — avaliar pós-MVP)
+    validations:
+      required: true
+
+  - type: textarea
+    id: privacy_lgpd
+    attributes:
+      label: Impacto em privacidade e LGPD
+      description: Envolve novos dados pessoais, retenção, consentimento, câmera ou exportação/exclusão (Alternativa D)?
+      placeholder: "Ex.: Nenhum novo dado pessoal coletado; não adiciona analytics nem armazenamento em localStorage."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas (opcional)
+      description: Outras abordagens avaliadas e por que esta é mais simples ou segura.
+    validations:
+      required: false

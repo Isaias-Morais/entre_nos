@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: entre_nos_postgres
+    restart: unless-stopped
+    ports:
+      # OBRIGATÓRIO: vinculado exclusivamente ao loopback local
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-entrenos_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-entrenos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-TROQUE_ESTA_SENHA_LOCAL}
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-entrenos} -d $${POSTGRES_DB:-entrenos_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  # Serviço opcional para smoke test da imagem multi-stage:
+  #   docker compose --profile smoke up --build
+  # Observação: neste perfil, ajuste o host de DATABASE_URL no .env para `postgres`.
+  app:
+    profiles: ["smoke"]
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+
+volumes:
+  pg_data:

@@ -1,0 +1,26 @@
+# Controle de versão e automações
+.git
+.github
+
+# Segredos e variáveis de ambiente locais
+.env
+.env.*
+
+# Documentação e testes (não necessários na imagem de produção)
+docs
+tests
+
+# Ambiente Python e caches do backend
+.venv
+backend/.venv
+backend/**/__pycache__
+backend/.pytest_cache
+
+# Dependências e build local do frontend (o estágio builder recompila)
+frontend/node_modules
+frontend/dist
+
+# Logs e dumps de banco
+*.log
+*.sql
+*.dump

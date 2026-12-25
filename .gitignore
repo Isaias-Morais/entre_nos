@@ -1,0 +1,45 @@
+# ==============================================================================
+# Entre Nós — .gitignore
+# ==============================================================================
+
+# Segredos, ambiente local e certificados (nunca versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Dumps e backups de banco de dados (podem conter PII)
+*.sql
+*.dump
+*.bak
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+*.tsbuildinfo
+.vite/
+
+# Sistema operacional, IDEs e logs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

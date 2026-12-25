@@ -1,0 +1,91 @@
+name: Relato de bug
+description: Reportar um erro, comportamento inesperado ou falha de interface no Entre Nós.
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o **Entre Nós**.
+        **Atenção:** nunca inclua senhas, tokens de convite/sessão, códigos curtos válidos, e-mails reais ou dados pessoais neste formulário.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do problema
+      description: Resuma o que aconteceu de forma clara e objetiva.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      description: Liste os passos necessários para reproduzir o comportamento.
+      placeholder: |
+        1. Abrir a tela '...'
+        2. Tocar em '...'
+        3. Observar o erro '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Comportamento esperado vs. atual
+      description: Compare o que deveria acontecer com o que realmente aconteceu.
+      placeholder: |
+        - **Esperado:** ...
+        - **Atual:** ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Tema ativo
+      description: Qual tema estava selecionado quando o bug ocorreu?
+      options:
+        - Sistema
+        - Claro
+        - Escuro
+        - Não se aplica (backend/infra)
+    validations:
+      required: true
+
+  - type: input
+    id: device_browser
+    attributes:
+      label: Dispositivo e navegador
+      description: Informe sistema operacional, modelo/viewport aproximado e navegador (ex.: Android Chrome, iOS Safari 16.4+, in-app browser).
+      placeholder: "Ex.: iPhone 13 · iOS 17.5 · Safari (390 px)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: inviolable_rules_impact
+    attributes:
+      label: Impacto nas 10 Regras Invioláveis
+      description: Esse problema pode violar alguma das 10 Regras Invioláveis do projeto (docs/product/REQUIREMENTS.md / README.md)?
+      options:
+        - Nenhum impacto identificado
+        - R1 — Confirmação unilateral de reencontro
+        - R2 — Backend deixa de ser autoridade dos contadores
+        - R3 — Uso do relógio do dispositivo como fonte confiável
+        - R4 — Confirmação sem os dois usuários
+        - R5 — Reencontro registrado sem evidência validada
+        - R6 — Perda ou alteração do histórico anterior
+        - R7 — Operação crítica não validada no servidor
+        - R8 — Registro duplicado após falha/retry de sincronização
+        - R9 — Estado de conexão/confirmação pouco claro na UI
+        - R10 — Risco à privacidade ou consentimento
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra_context
+    attributes:
+      label: Evidências ou contexto adicional (sem dados sensíveis)
+      description: Prints recortados, código de referência (`request_id`) ou mensagens de erro genéricas, se houver.
+    validations:
+      required: false
