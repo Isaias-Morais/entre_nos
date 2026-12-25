@@ -265,9 +265,11 @@ export function ReunionPage() {
             }
             if (detail.qr_payload) {
               lastAnnouncedQrRef.current = detail.qr_payload;
+              setQrPayload(detail.qr_payload);
             }
-            setQrPayload(detail.qr_payload);
-            setQrVisualExpiresAtUtc(detail.qr_visual_expires_at_utc);
+            if (detail.qr_visual_expires_at_utc) {
+              setQrVisualExpiresAtUtc(detail.qr_visual_expires_at_utc);
+            }
           }
 
           if (detail.status === 'BOTH_CONFIRMED') {
@@ -290,7 +292,7 @@ export function ReunionPage() {
               status: detail.status,
               reunion_id: detail.session_id,
               confirmed_at_utc: detail.closed_at_utc ?? detail.server_now_utc,
-              origin_type: 'PLANNED',
+              origin_type: preservedDate !== null ? 'SURPRISE' : 'PLANNED',
               next_meeting_cleared: preservedDate === null,
               preserved_next_meeting_at_utc: preservedDate,
               server_now_utc: detail.server_now_utc,

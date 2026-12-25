@@ -4,8 +4,15 @@ import { fileURLToPath } from 'node:url';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LiveRegionProvider } from '@/shared/a11y';
+import type {
+  HomeResponse,
+  ReunionSessionStartResponse,
+  ReunionSessionStatusResponse,
+} from '@/shared/api';
 import {
   computeQrRemainingSeconds,
   formatSessionCountdown,
@@ -16,6 +23,7 @@ import {
 } from '@/features/reunion/polling';
 import { QrPresenterCard } from '@/features/reunion/QrPresenterCard';
 import { ReunionCelebrationCard } from '@/features/reunion/ReunionCelebrationCard';
+import { ReunionPage } from '@/features/reunion/ReunionPage';
 import { QrScannerSheet } from '@/features/reunion/QrScannerSheet';
 import { ShortCodeInput } from '@/features/reunion/ShortCodeInput';
 
@@ -38,6 +46,28 @@ vi.mock('qr-scanner', () => {
   }
   return { default: MockQrScanner };
 });
+
+const mockGetActiveHomeForReunion = vi.fn<() => Promise<HomeResponse>>();
+const mockStartReunionSession = vi.fn<
+  (idempotencyKey: string) => Promise<ReunionSessionStartResponse>
+>();
+const mockGetReunionSessionStatus = vi.fn<
+  (sessionId: string) => Promise<ReunionSessionStatusResponse>
+>();
+const mockConfirmReunionSession = vi.fn();
+const mockCancelReunionSession = vi.fn();
+
+vi.mock('@/features/reunion/api', () => ({
+  getActiveHomeForReunion: () => mockGetActiveHomeForReunion(),
+  startReunionSession: (idempotencyKey: string) =>
+    mockStartReunionSession(idempotencyKey),
+  getReunionSessionStatus: (sessionId: string) =>
+    mockGetReunionSessionStatus(sessionId),
+  confirmReunionSession: (...args: unknown[]) =>
+    mockConfirmReunionSession(...args),
+  cancelReunionSession: (...args: unknown[]) =>
+    mockCancelReunionSession(...args),
+}));
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean | undefined;
@@ -84,6 +114,11 @@ beforeEach(() => {
   mockStart.mockResolvedValue(undefined);
   mockStop.mockClear();
   mockDestroy.mockClear();
+  mockGetActiveHomeForReunion.mockReset();
+  mockStartReunionSession.mockReset();
+  mockGetReunionSessionStatus.mockReset();
+  mockConfirmReunionSession.mockReset();
+  mockCancelReunionSession.mockReset();
   capturedConstructorArgs = [];
   container = document.createElement('div');
   document.body.appendChild(container);
@@ -91,6 +126,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   if (root) {
     act(() => {
       root?.unmount();
@@ -458,5 +494,239 @@ describe('reunion static security guardrails', () => {
     );
     expect(scannerSource).toMatch(/await import\('qr-scanner'\)/);
     expect(scannerSource).not.toMatch(/^import\s+(?!type\b).*from\s+'qr-scanner'/m);
+  });
+});
+
+describe('ReunionPage QR poll regression', () => {
+  function renderReunionPage() {
+    const queryClient = new QueryClient({
+      defaultOptions: {
+        queries: { retry: false },
+      },
+    });
+    act(() => {
+      root?.render(
+        createElement(
+          QueryClientProvider,
+          { client: queryClient },
+          createElement(
+            LiveRegionProvider,
+            null,
+            createElement(
+              MemoryRouter,
+              { initialEntries: ['/reencontro'] },
+              createElement(ReunionPage),
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
+  function makeActiveHome(
+    serverNowIso: string,
+    plannedMeeting: HomeResponse['planned_meeting'] = null,
+  ): HomeResponse {
+    return {
+      server_now_utc: serverNowIso,
+      state: 'active',
+      pair: {
+        id: 'pair-1',
+        status: 'ACTIVE',
+        created_at_utc: '2026-12-01T12:00:00.000Z',
+        ended_at_utc: null,
+      },
+      partner: {
+        display_name: 'Marina',
+        timezone_iana: 'America/Sao_Paulo',
+        is_anonymized: false,
+      },
+      planned_meeting: plannedMeeting,
+      last_reunion_at_utc: null,
+      days_since_last: null,
+      reunion_today: false,
+      is_meeting_overdue: false,
+      open_reunion_session: null,
+    };
+  }
+
+  it('mantém o SVG do QR visível quando poll intermediário retorna qr_payload null e atualiza na rotação', async () => {
+    vi.useFakeTimers();
+    const baseMs = Date.parse('2026-12-25T15:00:00.000Z');
+    vi.setSystemTime(baseMs);
+
+    const sessionExpiresAt = new Date(baseMs + 180_000).toISOString();
+    const initialQrExpiresAt = new Date(baseMs + 20_000).toISOString();
+    const rotatedQrExpiresAt = new Date(baseMs + 25_000).toISOString();
+
+    mockGetActiveHomeForReunion.mockResolvedValue(
+      makeActiveHome(new Date(baseMs).toISOString()),
+    );
+    mockStartReunionSession.mockResolvedValue({
+      session_id: 'sess-1',
+      pair_id: 'pair-1',
+      status: 'CHALLENGE_OPEN',
+      role: 'initiator',
+      expires_at_utc: sessionExpiresAt,
+      qr_payload: 'qr-inicial-v1',
+      qr_visual_expires_at_utc: initialQrExpiresAt,
+      short_code: 'A7K9M4P2',
+      attempts_remaining: 5,
+      server_now_utc: new Date(baseMs).toISOString(),
+      already_open: false,
+    });
+    mockGetReunionSessionStatus
+      .mockResolvedValueOnce({
+        session_id: 'sess-1',
+        pair_id: 'pair-1',
+        status: 'CHALLENGE_OPEN',
+        close_reason: null,
+        role: 'initiator',
+        expires_at_utc: sessionExpiresAt,
+        closed_at_utc: null,
+        qr_payload: null,
+        qr_visual_expires_at_utc: initialQrExpiresAt,
+        attempts_remaining: 5,
+        server_now_utc: new Date(baseMs + REUNION_POLL_INTERVAL_MS).toISOString(),
+      })
+      .mockResolvedValueOnce({
+        session_id: 'sess-1',
+        pair_id: 'pair-1',
+        status: 'CHALLENGE_OPEN',
+        close_reason: null,
+        role: 'initiator',
+        expires_at_utc: sessionExpiresAt,
+        closed_at_utc: null,
+        qr_payload: 'qr-rotacionado-v2',
+        qr_visual_expires_at_utc: rotatedQrExpiresAt,
+        attempts_remaining: 5,
+        server_now_utc: new Date(
+          baseMs + REUNION_POLL_INTERVAL_MS * 2,
+        ).toISOString(),
+      });
+
+    renderReunionPage();
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    const startButton = Array.from(container?.querySelectorAll('button') ?? []).find(
+      (btn) => btn.textContent?.includes('Iniciar confirmação (mostrar QR)'),
+    );
+    expect(startButton).toBeDefined();
+
+    await act(async () => {
+      startButton?.click();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(mockStartReunionSession).toHaveBeenCalledTimes(1);
+    const initialPath = container
+      ?.querySelector('svg[role="img"] path')
+      ?.getAttribute('d');
+    expect(initialPath).toBeTruthy();
+    expect(container?.textContent).not.toContain('Gerando novo QR…');
+
+    // Poll intermediário (2,5 s) retorna qr_payload: null — QR deve permanecer visível.
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(REUNION_POLL_INTERVAL_MS);
+    });
+
+    expect(mockGetReunionSessionStatus).toHaveBeenCalledTimes(1);
+    const pathAfterNullPoll = container
+      ?.querySelector('svg[role="img"] path')
+      ?.getAttribute('d');
+    expect(pathAfterNullPoll).toBe(initialPath);
+    expect(container?.textContent).not.toContain('Gerando novo QR…');
+
+    // Poll seguinte traz QR rotacionado — SVG deve atualizar com novo path.
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(REUNION_POLL_INTERVAL_MS);
+    });
+
+    expect(mockGetReunionSessionStatus).toHaveBeenCalledTimes(2);
+    const rotatedPath = container
+      ?.querySelector('svg[role="img"] path')
+      ?.getAttribute('d');
+    expect(rotatedPath).toBeTruthy();
+    expect(rotatedPath).not.toBe(initialPath);
+  });
+
+  it('usa mensagem da regra de 48 h (SURPRISE) para o iniciador quando há encontro preservado', async () => {
+    vi.useFakeTimers();
+    const baseMs = Date.parse('2026-12-25T15:00:00.000Z');
+    vi.setSystemTime(baseMs);
+
+    const sessionExpiresAt = new Date(baseMs + 180_000).toISOString();
+    const qrExpiresAt = new Date(baseMs + 20_000).toISOString();
+    const preservedMeetingUtc = '2027-01-10T20:00:00.000Z';
+
+    mockGetActiveHomeForReunion
+      .mockResolvedValueOnce(makeActiveHome(new Date(baseMs).toISOString()))
+      .mockResolvedValueOnce(
+        makeActiveHome(new Date(baseMs + REUNION_POLL_INTERVAL_MS).toISOString(), {
+          pair_id: 'pair-1',
+          scheduled_for_utc: preservedMeetingUtc,
+          timezone_iana: 'America/Sao_Paulo',
+          version: 1,
+          updated_by_self: true,
+          updated_by_label: 'Você',
+          updated_at_utc: '2026-12-20T12:00:00.000Z',
+          server_now_utc: new Date(
+            baseMs + REUNION_POLL_INTERVAL_MS,
+          ).toISOString(),
+        }),
+      );
+    mockStartReunionSession.mockResolvedValue({
+      session_id: 'sess-2',
+      pair_id: 'pair-1',
+      status: 'CHALLENGE_OPEN',
+      role: 'initiator',
+      expires_at_utc: sessionExpiresAt,
+      qr_payload: 'qr-inicial-v1',
+      qr_visual_expires_at_utc: qrExpiresAt,
+      short_code: 'A7K9M4P2',
+      attempts_remaining: 5,
+      server_now_utc: new Date(baseMs).toISOString(),
+      already_open: false,
+    });
+    mockGetReunionSessionStatus.mockResolvedValueOnce({
+      session_id: 'sess-2',
+      pair_id: 'pair-1',
+      status: 'BOTH_CONFIRMED',
+      close_reason: 'BOTH_CONFIRMED',
+      role: 'initiator',
+      expires_at_utc: sessionExpiresAt,
+      closed_at_utc: new Date(baseMs + REUNION_POLL_INTERVAL_MS).toISOString(),
+      qr_payload: null,
+      qr_visual_expires_at_utc: null,
+      attempts_remaining: 5,
+      server_now_utc: new Date(baseMs + REUNION_POLL_INTERVAL_MS).toISOString(),
+    });
+
+    renderReunionPage();
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    const startButton = Array.from(container?.querySelectorAll('button') ?? []).find(
+      (btn) => btn.textContent?.includes('Iniciar confirmação (mostrar QR)'),
+    );
+    await act(async () => {
+      startButton?.click();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(REUNION_POLL_INTERVAL_MS);
+    });
+
+    expect(container?.textContent).toContain(
+      'Como o próximo encontro marcado está a mais de 48 horas, mantivemos essa data combinada.',
+    );
   });
 });
