@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { useAuthSession } from '@/shared/api';
 import { AppShell, Card, ColdStartNotice } from '@/shared/ui';
@@ -7,7 +7,25 @@ import { HistoryPage, PreviousPairsPage } from '@/features/history';
 import { HomePage } from '@/features/home';
 import { ConnectPage, InvitePage } from '@/features/pair';
 import { PrivacyPage } from '@/features/privacy';
-import { ReunionPlaceholderPage } from '@/features/reunion';
+
+const ReunionPage = lazy(() =>
+  import('@/features/reunion').then((module) => ({
+    default: module.ReunionPage,
+  })),
+);
+
+function ReunionLoadingScreen() {
+  return (
+    <AppShell banner={<ColdStartNotice />}>
+      <div className="flex flex-1 flex-col items-center justify-center py-6">
+        <Card className="w-full text-center py-8" role="status" aria-live="polite">
+          <p className="text-base font-medium text-primary">Reencontro</p>
+          <p className="mt-1 text-sm text-secondary">Carregando…</p>
+        </Card>
+      </div>
+    </AppShell>
+  );
+}
 
 function SessionLoadingScreen() {
   return (
@@ -107,7 +125,9 @@ export function Router() {
           path="/reencontro"
           element={
             <ProtectedRoute>
-              <ReunionPlaceholderPage />
+              <Suspense fallback={<ReunionLoadingScreen />}>
+                <ReunionPage />
+              </Suspense>
             </ProtectedRoute>
           }
         />

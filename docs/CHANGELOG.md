@@ -4,6 +4,25 @@ Todas as mudanças notáveis do projeto são registradas neste arquivo em ordem 
 
 ---
 
+## [0.6.0-proximity] — 2026-12-25
+
+### Fase 12 — Sistema de Proximidade Concluído (`MVP-14`–`MVP-15` · Security Gate F12)
+
+- **Commit base (sem push):** `94a517f` (Fase 11 — contrato OpenAPI, PWA/SW e Container único).
+- **Fluxo Pessoa A & PWA iOS (`MVP-14`):** instalados `uqr` e `qr-scanner` (`0` CVEs prod), adicionadas Apple PWA tags em `frontend/index.html` (`apple-touch-icon`, `apple-mobile-web-app-*`), criados `api.ts`, `polling.ts` (`2,5 s`, backoff `[3s, 5s, 8s]`, pausa em `document.hidden`), `QrPresenterCard.tsx` (QR `#000000`/`#FFFFFF` em `.qr-surface` com *quiet zone* ≥ `16 px` nos 2 temas, `<progress max={20}>` sem inline nem `5 s` de *grace*, código curto só em memória com aviso pós-`F5`, cancelar em 1 toque) e `ReunionCelebrationCard.tsx` (3 variações da regra `48 h`).
+- **Fluxo Pessoa B & *lazy loading* (`MVP-15`):** criados `ShortCodeInput.tsx` (`autoComplete`/`autoCorrect` desligados, `autoCapitalize="characters"`, `spellCheck={false}`, `Tentativas restantes: X de 5`), `QrScannerSheet.tsx` (explicação *just-in-time* da câmera, `import('qr-scanner')` *lazy*, `<video playsInline muted autoPlay>`), `ReunionPage.tsx` completa (removido `ReunionPlaceholderPage.tsx`) e `lazy()` da rota `/reencontro` em `Router.tsx` com `Suspense`.
+- **CSP `worker-src 'self'` 100% estrito (sem `blob:`):** extraído decoder de `qr-scanner@1.4.2` para `frontend/public/qr-scanner-worker.js` + `qrScannerWorkerShim.ts` via alias em `vite.config.ts` (`zero new Blob(`, `zero eval`).
+- **Escopo v2 registrado (`MVP_ROADMAP.md`, Pós-MVP Fases 17–18):** distância aproximada em km por cidade/região manual (*opt-in*, sem GPS em tempo real, custo R$ 0,00/mês) e troca de senha autenticada (sem SMTP).
+- **Security Gate F12 (verificação independente):**
+  - **Frontend:** `lint` e `typecheck` **0 erros/warnings**, `vitest` **`9 arquivos / 47 passed`**, `npm audit --omit=dev --audit-level=high` **`0 vulnerabilities`**, zero alteração em `backend/`.
+  - **Orçamento gzip (`npm run build`):** Home inicial **`105.59 KiB`** (`108.12 kB` ≤ `150 KB`: JS `100.20 KiB`, CSS `4.63 KiB`, `index.html` `0.41 KiB`, `theme-init.js` `0.36 KiB`); chunk *lazy* `/reencontro` + `uqr` **`13.43 KiB`** (≤ `15 KB`); total *lazy* scanner + worker `'self'` **`15.69 KiB`** (`qr-scanner.min` `5.47 KiB` + shim `0.09 KiB` + `qr-scanner-worker.js` `10.13 KiB` ≤ `100 KB`).
+  - **Docker:** `entre-nos:f12-smoke` construído (`exit 0`, não-root `uid=999(app)`, `NO_NODE`, `/app/static/qr-scanner-worker.js` presente).
+
+### Próxima Etapa
+- **Fase 13 — Testes Automatizados e Correções (`MVP-16`–`MVP-17`)** *(aguardando aprovação do proprietário)*.
+
+---
+
 ## [0.5.0-integration] — 2026-12-24
 
 ### Fase 11 — Integração & Container Único Concluída (`MVP-12`–`MVP-13` · Security Gate F11)

@@ -1,7 +1,7 @@
 # Roadmap e Backlog do MVP — Entre Nós
 
 > **Fase de origem:** Fase 7 — *Planejamento do MVP* (com adendo obrigatório de **Temas Claro e Escuro** em `ADR-013`).
-> **Status atual (`2026-12-24`):** **Fase 11 concluída e verificada pelo Security Gate F11 — aguardando aprovação para Fase 12 (Sistema de Proximidade: QR Dinâmico + Código Curto).** Fases 1–11 finalizadas (`MVP-01`–`MVP-13`).
+> **Status atual (`2026-12-25`):** **Fase 12 concluída e verificada pelo Security Gate F12 — aguardando aprovação para Fase 13 (Testes Automatizados e Correções).** Fases 1–12 finalizadas (`MVP-01`–`MVP-15`).
 > **Nota didática sobre esforço:** estimativas relativas evitam falsas promessas de horas durante o aprendizado: **`P`** = pequeno (`1–2` sessões), **`M`** = médio (`3–5` sessões), **`G`** = grande (`6+` sessões ou maior risco técnico). **Fatias verticais** entregam valor verificável a cada marco.
 
 ---
@@ -37,11 +37,11 @@
 | **MVP-12** | Pipeline **`OpenAPI → openapi-typescript → tsc --noEmit`** e integração real frontend ↔ backend de todos os fluxos de auth, convite, Home, histórico e LGPD (sem UI otimista crítica). | `RF-01..15`, `RF-22..30`, `R2`, `R7`, `R8`, `R9`, `ADR-017` | M | **Concluído** |
 | **MVP-13** | Empacotar **Container único** (Dockerfile multi-stage não-root: build Vite `dist/` servido pelo FastAPI), fallback SPA que **nunca** engole `/api/*` (`404 JSON`), cabeçalhos **CSP estrita** (`script-src 'self'; style-src 'self'; media-src 'self' blob:`), `theme-init.js` sem *FOUC* e Service Worker `NetworkOnly` em `/api/v1/*` + `PURGE_USER_CACHE` no logout/exclusão. | `RF-24`, `RNF-OPE-03`, `R10`, `ADR-011`, `ADR-017` | M | **Concluído** |
 
-### Fase 12 — Sistema de Proximidade (QR Dinâmico + Código Curto)
+### Fase 12 — Sistema de Proximidade (QR Dinâmico + Código Curto) *(concluída)*
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **MVP-14** | Fluxo **Pessoa A (`/reencontro`)**: gerador QR leve (`qrcode`/`uqr`) em **`#FFFFFF` / `#000000` puro + *quiet zone* ≥ 16 px (mesmo no tema escuro!)**, timer visual **`20 s`** (`5 s` *grace* invisíveis), código `XXXX-XXXX` **só em memória** (aviso pós-`F5`), cancelar em **1 toque** e polling `2,5–3 s` pausado em `document.hidden`. | `RF-16`, `RF-17`, `RF-20`, `RF-21`, `US-07`, `RN-09`, `R2`, `R5`, `R9`, `ADR-003`, `ADR-009`, `ADR-013` | G | Pendente |
-| **MVP-15** | Fluxo **Pessoa B (`/reencontro`)**: scanner ***lazy* `qr-scanner`** (`≤ 100 KB` gzip, `<video playsInline muted autoPlay>`) com cartão *just-in-time* da câmera + digitação de código curto (`autocomplete`/`autocorrect`/`spellcheck` desligados), tentativas restantes (`5 - failed_attempts`), confirmação consciente e celebração refletindo regra **`48 h`**. | `RF-18`, `RF-19`, `RF-25`, `US-08`, `US-09`, `RN-07..10`, `R1`, `R4`, `R5`, `R8`, `R10`, `ADR-002`, `ADR-016` | G | Pendente |
+| **MVP-14** | Fluxo **Pessoa A (`/reencontro`)**: gerador QR leve (`qrcode`/`uqr`) em **`#FFFFFF` / `#000000` puro + *quiet zone* ≥ 16 px (mesmo no tema escuro!)**, timer visual **`20 s`** (`5 s` *grace* invisíveis), código `XXXX-XXXX` **só em memória** (aviso pós-`F5`), cancelar em **1 toque** e polling `2,5–3 s` pausado em `document.hidden`. | `RF-16`, `RF-17`, `RF-20`, `RF-21`, `US-07`, `RN-09`, `R2`, `R5`, `R9`, `ADR-003`, `ADR-009`, `ADR-013` | G | **Concluído** |
+| **MVP-15** | Fluxo **Pessoa B (`/reencontro`)**: scanner ***lazy* `qr-scanner`** (`≤ 100 KB` gzip, `<video playsInline muted autoPlay>`) com cartão *just-in-time* da câmera + digitação de código curto (`autocomplete`/`autocorrect`/`spellcheck` desligados), tentativas restantes (`5 - failed_attempts`), confirmação consciente e celebração refletindo regra **`48 h`**. | `RF-18`, `RF-19`, `RF-25`, `US-08`, `US-09`, `RN-07..10`, `R1`, `R4`, `R5`, `R8`, `R10`, `ADR-002`, `ADR-016` | G | **Concluído** |
 
 ### Fase 13 — Testes Automatizados e Correções
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
@@ -66,7 +66,7 @@
 | **MVP-21** | Escolher provedor PaaS/PostgreSQL gratuito (sem cartão se possível), publicar **Container único (`R$ 0,00/mês`)** com HTTPS/TLS `1.2+`/HSTS, variáveis de segredo e alertas de cota **`70% / 80%`**. | `RNF-OPE-01..04`, `ADR-011`, `ADR-012` | M | Pendente |
 | **MVP-22** | Ativar workflows **GitHub Actions**: `pg_dump` diário criptografado (`14 d`, `RPO ≤ 24 h / RTO ≤ 2 h`) + limpezas (`48 h` / `7 d` / `30 d`), executar `1` *restore drill* e fechar `docs/CHANGELOG.md` (tag `v1.0.0-mvp`). | `RNF-OPE-02`, `RNF-DOC-03`, `ADR-012` | M | Pendente |
 
-> **Pós-MVP — Fases 17–18 *(fora deste backlog)*:** monitoramento contínuo e evolução; avaliação de **Capacitor + Bluetooth BLE nativo** (`BleHandshakeVerifier`) caso validado pelo uso real; **Web Push**; recuperação de senha por e-mail (se houver serviço sustentável); widgets e ampliação de copy para amigos/familiares.
+> **Pós-MVP — Fases 17–18 *(fora deste backlog)*:** monitoramento contínuo e evolução; avaliação de **Capacitor + Bluetooth BLE nativo** (`BleHandshakeVerifier`) caso validado pelo uso real; **distância aproximada em km por cidade/região manual** (*opt-in*, sem GPS em tempo real, preservando a Regra 10 e custo R$ 0,00/mês); **troca de senha autenticada (sem SMTP)**; **Web Push**; recuperação de senha por e-mail (se houver serviço sustentável); widgets e ampliação de copy para amigos/familiares.
 
 ---
 

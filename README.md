@@ -4,8 +4,8 @@ Aplicação **mobile-first (PWA)** pensada para **exatamente duas pessoas** — 
 
 O principal diferencial é o **reencontro compartilhado com confirmação mútua e evidência de presença validada no servidor**: a contagem de distância só é encerrada quando os dois participam ativamente, evitando cliques unilaterais, manipulações de relógio ou registros duplicados.
 
-> **Status atual do projeto:** **Fase 11 (Integração & Container Único — `MVP-12`–`MVP-13`) concluída e verificada pelo Security Gate F11** (`71/71` backend, `35/35` frontend, Home `104.89 KiB` gzip, smoke test Docker OK).  
-> **Próxima etapa:** **Fase 12 — Sistema de Proximidade (QR Dinâmico + Código Curto)** (após aprovação).  
+> **Status atual do projeto:** **Fase 12 (Sistema de Proximidade — `MVP-14`–`MVP-15`) concluída e verificada pelo Security Gate F12** (`47/47` Vitest, Home `105.59 KiB`, QR `13.43 KiB`, scanner *lazy* `15.69 KiB` gzip, `worker-src 'self'`).  
+> **Próxima etapa:** **Fase 13 — Testes Automatizados e Correções** (após aprovação).  
 > **Orçamento do MVP:** **R$ 0,00/mês** (100% tecnologias abertas, Container único e rotinas gratuitas).
 
 ---
@@ -67,7 +67,7 @@ entre_nos/                              # Raiz do repositório Git
 └── README.md                           # Este guia inicial
 ```
 
-*(Nota: as Fases 8, 9, 10 e 11 foram concluídas e verificadas pelos Security Gates F8–F11 — `OpenAPI → TS` sem drift, PWA/SW `NetworkOnly`, Container único Docker não-root `305 MB` validado ponta a ponta, `71/71` backend e `35/35` frontend; a próxima etapa, após aprovação, é a **Fase 12 — Sistema de Proximidade**.)*
+*(Nota: as Fases 8–12 foram concluídas e verificadas pelos Security Gates F8–F12 — QR dinâmico + código curto + scanner *lazy* com `worker-src 'self'` estrito, `71/71` backend e `47/47` frontend; a próxima etapa, após aprovação, é a **Fase 13 — Testes Automatizados e Correções**.)*
 
 ---
 

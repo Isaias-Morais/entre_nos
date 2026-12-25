@@ -21,6 +21,7 @@ export default defineConfig({
       includeAssets: [
         'theme-init.js',
         'sw-purge.js',
+        'qr-scanner-worker.js',
         'icons/icon-192.png',
         'icons/icon-512.png',
         'icons/icon-maskable-512.png',
@@ -68,9 +69,19 @@ export default defineConfig({
     }),
   ],
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'src'),
-    },
+    alias: [
+      {
+        find: '@',
+        replacement: path.resolve(__dirname, 'src'),
+      },
+      {
+        find: /^(?:\.\/)?.*qr-scanner-worker\.min\.js$/,
+        replacement: path.resolve(
+          __dirname,
+          'src/features/reunion/qrScannerWorkerShim.ts',
+        ),
+      },
+    ],
   },
   server: {
     port: 5173,
