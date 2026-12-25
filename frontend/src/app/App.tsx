@@ -1,7 +1,10 @@
+import { Providers } from './Providers';
+import { Router } from './Router';
+
 export function App() {
   return (
-    <main>
-      <h1>Entre Nós</h1>
-    </main>
+    <Providers>
+      <Router />
+    </Providers>
   );
 }

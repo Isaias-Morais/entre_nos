@@ -6,8 +6,8 @@ import { useEffect, useRef, type RefObject } from 'react';
  */
 export function useRouteFocus<T extends HTMLElement = HTMLHeadingElement>(
   triggerKey?: string,
-): RefObject<T | null> {
-  const headingRef = useRef<T | null>(null);
+): RefObject<T> {
+  const headingRef = useRef<T>(null);
 
   useEffect(() => {
     const element = headingRef.current;

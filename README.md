@@ -4,8 +4,8 @@ Aplicação **mobile-first (PWA)** pensada para **exatamente duas pessoas** — 
 
 O principal diferencial é o **reencontro compartilhado com confirmação mútua e evidência de presença validada no servidor**: a contagem de distância só é encerrada quando os dois participam ativamente, evitando cliques unilaterais, manipulações de relógio ou registros duplicados.
 
-> **Status atual do projeto:** **Fase 9 (Backend — `MVP-04`–`MVP-08`) concluída e verificada pelo Security Gate F9** (`66/66` testes em `postgres:16-alpine`).  
-> **Próxima etapa:** **Fase 10 — Frontend (React + TS + Vite + Tailwind · Claro + Escuro)** (após aprovação).  
+> **Status atual do projeto:** **Fase 10 (Frontend — `MVP-09`–`MVP-11`) concluída e verificada pelo Security Gate F10** (`31/31` testes Vitest, Home `104.79 KiB` gzip, `0` CVEs prod).  
+> **Próxima etapa:** **Fase 11 — Integração & Container Único** (após aprovação).  
 > **Orçamento do MVP:** **R$ 0,00/mês** (100% tecnologias abertas, Container único e rotinas gratuitas).
 
 ---
@@ -67,7 +67,7 @@ entre_nos/                              # Raiz do repositório Git
 └── README.md                           # Este guia inicial
 ```
 
-*(Nota: a Fase 9 — Backend com as 10 tabelas, 24 endpoints `/api/v1/*`, migração Alembic `0001_initial_schema` e suíte `DB-01..08`/`CAS-01..16` — foi concluída e aprovada no Security Gate F9; a próxima etapa, após aprovação, é a **Fase 10 — Frontend**.)*
+*(Nota: as Fases 8, 9 e 10 foram concluídas e verificadas pelos Security Gates F8–F10 — Backend `66/66` em `postgres:16-alpine` e Frontend `31/31` Vitest, `104.79 KiB` gzip; a próxima etapa, após aprovação, é a **Fase 11 — Integração & Container Único**.)*
 
 ---
 

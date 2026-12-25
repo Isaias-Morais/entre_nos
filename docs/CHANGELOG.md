@@ -4,6 +4,22 @@ Todas as mudanças notáveis do projeto são registradas neste arquivo em ordem 
 
 ---
 
+## [0.4.0-frontend] — 2026-12-24
+
+### Fase 10 — Frontend Concluído e Verificado (`MVP-09`–`MVP-11` · Security Gate F10)
+
+- **Commits base (sem push):** `f549898` (Fase 8 — ambiente/Docker/CI) e `ea2426a` (Fase 9 — backend/migrações/testes Postgres).
+- **Fundação e Design System Claro + Escuro (`MVP-09`):** 26 tokens CSS (`DESIGN_SYSTEM.md` §2) para Claro/Escuro/`Sistema`, *system font stack* (`0 KB`), `tabular-nums`, `safe-area`, `focus-visible`, `prefers-reduced-motion`, `ThemeProvider`/`ThemeSelector` (`entre-nos-theme` + `public/theme-init.js` `'self'`), `LiveRegionProvider`, `useServerClock` (ancorado em `performance.now()`), `apiClient` (CSRF só em memória, `Idempotency-Key`, timeout `45 s`, *cold start* `> 3 s`), `AuthSessionProvider`, `offlineSnapshot`/`purgeUserCaches` e componentes base em `src/shared/ui/`. Corrigida assinatura de `useRouteFocus` para compatibilidade com React 18 (`RefObject<T>`).
+- **Auth, convite e roteamento (`MVP-10`):** `/entrar` e `/cadastro` (aviso transparente sem recuperação automática de senha, `autocomplete` correto, checkbox Termos desmarcado por padrão), `/conectar` (geração/compartilhamento/cancelamento de convite com token só em memória), `/convite#<token>` (limpeza imediata via `history.replaceState`, aviso *in-app browser*, token só em `location.state`, `POST /invites/preview` sem e-mail/IDs), placeholder de `/reencontro` (Fase 12), `ErrorBoundary`, `Providers` e `Router` (9 rotas com fronteiras `ADR-017`).
+- **Home, histórico e privacidade (`MVP-11`):** `/` (`CountdownHero`, `EditMeetingModal` com conflito `409 version`, `ReunionBadge24h`, leitura *offline* e ressincronização `visibilitychange`/`online`), `/historico` (ordem cronológica reversa, `Planejado`/`Surpresa`, paginação), `/vinculos-anteriores` (*somente leitura*, `Voltar` dinâmico, *"Parceiro anterior"*) e `/privacidade` (perfil, `ThemeSelector`, transparência `≤ 1` tela e 3 cartões separados: Exportar JSON, Encerrar vínculo e Excluir conta com `ConfirmDialog2Step`).
+- **Security Gate F10 (verificação independente):** `lint` e `typecheck` (`tsc -b --noEmit`) **0 erros/warnings**, `vitest` **`31 passed (7 arquivos)`**, `npm audit --omit=dev --audit-level=high` **`0 vulnerabilities`**, zero `dangerouslySetInnerHTML`/`eval`/`style={{`/inline/CDN externa/token em storage.
+- **Orçamento de bundle (`npm run build`, gzip):** JS **`99.84 KiB`** (`102,24 kB` ≤ `120 KB`), CSS **`4.28 KiB`** (`4,38 kB` ≤ `25 KB`), `index.html` `0.31 KiB`, `theme-init.js` `0.36 KiB` — **total Home: `104.79 KiB`** (`107,30 kB` ≤ `150 KB`).
+
+### Próxima Etapa
+- **Fase 11 — Integração (`OpenAPI → openapi-typescript` & Container Único)** *(aguardando aprovação do proprietário)*.
+
+---
+
 ## [0.3.0-backend] — 2026-12-24
 
 ### Fase 9 — Backend Concluído e Verificado (`MVP-04`–`MVP-08` · Security Gate F9)

@@ -1,7 +1,7 @@
 # Roadmap e Backlog do MVP — Entre Nós
 
 > **Fase de origem:** Fase 7 — *Planejamento do MVP* (com adendo obrigatório de **Temas Claro e Escuro** em `ADR-013`).
-> **Status atual (`2026-12-24`):** **Fase 9 (Backend — `MVP-04`–`MVP-08`) concluída e verificada pelo Security Gate F9 — aguardando aprovação para Fase 10 (Frontend).** Fases 1–9 finalizadas (`MVP-01`–`MVP-08`).
+> **Status atual (`2026-12-24`):** **Fase 10 concluída e verificada pelo Security Gate F10 — aguardando aprovação para Fase 11 (Integração & Container Único).** Fases 1–10 finalizadas (`MVP-01`–`MVP-11`).
 > **Nota didática sobre esforço:** estimativas relativas evitam falsas promessas de horas durante o aprendizado: **`P`** = pequeno (`1–2` sessões), **`M`** = médio (`3–5` sessões), **`G`** = grande (`6+` sessões ou maior risco técnico). **Fatias verticais** entregam valor verificável a cada marco.
 
 ---
@@ -24,12 +24,12 @@
 | **MVP-07** | Módulo `meetings`: CRUD da próxima data (`planned_meetings` `1:0..1`), `version` otimista viva ao limpar, `updated_by`, `NOW()` UTC, estado atrasado sem auto-encerramento e composição do resumo da Home (`Reencontro hoje!` `< 24 h` UTC). | `RF-10..15`, `US-04..06`, `RN-03..06`, `RN-10`, `RN-11`, `R2`, `R3`, `ADR-010` | M | **Concluído** |
 | **MVP-08** | Módulo `reunions` + `privacy`: sessão `3 min` (`failed_attempts` `0..5` persistido no PG), `PresenceEvidenceVerifier` (`QrTokenVerifier` `20 s` + `5 s` *grace* / `ShortCodeVerifier` `8 chars` `HMAC`), `UNIQUE(reunion_session_id)`, regra **`48 h`**, histórico *append-only*, encerrar vínculo, export JSON (`RFP-03`), exclusão unilateral/bilateral (Alternativa D) e execução antecipada de **`DB-01..08` + `CAS-01..16`**. | `RF-16..23`, `RF-28..30`, `US-07`, `US-08`, `US-10..12`, `RN-07..13`, `R1`, `R4..R8`, `R10`, `ADR-005`, `ADR-009`, `ADR-016` | G | **Concluído** |
 
-### Fase 10 — Frontend (React + TS + Vite + Tailwind · Claro + Escuro)
+### Fase 10 — Frontend (React + TS + Vite + Tailwind · Claro + Escuro) *(concluída)*
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **MVP-09** | Base `app/` + `shared/` (ESLint `no-restricted-imports`), **Design System Claro + Escuro** (`#FAF8F5`/`#9B3447` e `#141615`/`#E58093`, WCAG AA/AAA), seletor acessível `Sistema / Claro / Escuro` (`entre-nos-theme` + `public/theme-init.js` externo `'self'`), *system font stack*, `tabular-nums`, `AppShell`, `apiClient`, `useServerClock` e `vitest`. | `RNF-SUP-01`, `RNF-SUP-04`, `ADR-008`, `ADR-013`, `ADR-017` | G | Pendente |
-| **MVP-10** | Features `auth` + `pair`: `/entrar`, `/cadastro` (aviso transparente sem *"esqueci minha senha"* + `autocomplete`), `/conectar`, `/convite#<token>` (limpeza por `replaceState` + `location.state`), aviso *in-app browser*, prévia sem e-mail e erros genéricos. | `RF-01..09`, `RF-27`, `US-01..03`, `RNF-SUP-02`, `R9`, `R10` | M | Pendente |
-| **MVP-11** | Features `home` + `history` + `privacy`: `/` (vazio, futura + fuso parceiro, ultrapassada, `Reencontro hoje!`, *offline* leitura, conflito `409 version`), `/historico`, `/vinculos-anteriores` (*"Parceiro anterior"*, `Voltar` dinâmico), `/privacidade` (`≤ 1` tela de transparência + 3 cartões separados + alternador de tema). | `RF-10..15`, `RF-22..26`, `RF-28..30`, `US-04..06`, `US-09..12`, `RNF-SUP-03..05`, `R9`, `R10` | G | Pendente |
+| **MVP-09** | Base `app/` + `shared/` (ESLint `no-restricted-imports`), **Design System Claro + Escuro** (`#FAF8F5`/`#9B3447` e `#141615`/`#E58093`, WCAG AA/AAA), seletor acessível `Sistema / Claro / Escuro` (`entre-nos-theme` + `public/theme-init.js` externo `'self'`), *system font stack*, `tabular-nums`, `AppShell`, `apiClient`, `useServerClock` e `vitest`. | `RNF-SUP-01`, `RNF-SUP-04`, `ADR-008`, `ADR-013`, `ADR-017` | G | **Concluído** |
+| **MVP-10** | Features `auth` + `pair`: `/entrar`, `/cadastro` (aviso transparente sem *"esqueci minha senha"* + `autocomplete`), `/conectar`, `/convite#<token>` (limpeza por `replaceState` + `location.state`), aviso *in-app browser*, prévia sem e-mail e erros genéricos. | `RF-01..09`, `RF-27`, `US-01..03`, `RNF-SUP-02`, `R9`, `R10` | M | **Concluído** |
+| **MVP-11** | Features `home` + `history` + `privacy`: `/` (vazio, futura + fuso parceiro, ultrapassada, `Reencontro hoje!`, *offline* leitura, conflito `409 version`), `/historico`, `/vinculos-anteriores` (*"Parceiro anterior"*, `Voltar` dinâmico), `/privacidade` (`≤ 1` tela de transparência + 3 cartões separados + alternador de tema). | `RF-10..15`, `RF-22..26`, `RF-28..30`, `US-04..06`, `US-09..12`, `RNF-SUP-03..05`, `R9`, `R10` | G | **Concluído** |
 
 ### Fase 11 — Integração (Contrato Tipado & Container Único)
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
