@@ -4,8 +4,8 @@ Aplicação **mobile-first (PWA)** pensada para **exatamente duas pessoas** — 
 
 O principal diferencial é o **reencontro compartilhado com confirmação mútua e evidência de presença validada no servidor**: a contagem de distância só é encerrada quando os dois participam ativamente, evitando cliques unilaterais, manipulações de relógio ou registros duplicados.
 
-> **Status atual do projeto:** **Fase 10 (Frontend — `MVP-09`–`MVP-11`) concluída e verificada pelo Security Gate F10** (`31/31` testes Vitest, Home `104.79 KiB` gzip, `0` CVEs prod).  
-> **Próxima etapa:** **Fase 11 — Integração & Container Único** (após aprovação).  
+> **Status atual do projeto:** **Fase 11 (Integração & Container Único — `MVP-12`–`MVP-13`) concluída e verificada pelo Security Gate F11** (`71/71` backend, `35/35` frontend, Home `104.89 KiB` gzip, smoke test Docker OK).  
+> **Próxima etapa:** **Fase 12 — Sistema de Proximidade (QR Dinâmico + Código Curto)** (após aprovação).  
 > **Orçamento do MVP:** **R$ 0,00/mês** (100% tecnologias abertas, Container único e rotinas gratuitas).
 
 ---
@@ -67,7 +67,7 @@ entre_nos/                              # Raiz do repositório Git
 └── README.md                           # Este guia inicial
 ```
 
-*(Nota: as Fases 8, 9 e 10 foram concluídas e verificadas pelos Security Gates F8–F10 — Backend `66/66` em `postgres:16-alpine` e Frontend `31/31` Vitest, `104.79 KiB` gzip; a próxima etapa, após aprovação, é a **Fase 11 — Integração & Container Único**.)*
+*(Nota: as Fases 8, 9, 10 e 11 foram concluídas e verificadas pelos Security Gates F8–F11 — `OpenAPI → TS` sem drift, PWA/SW `NetworkOnly`, Container único Docker não-root `305 MB` validado ponta a ponta, `71/71` backend e `35/35` frontend; a próxima etapa, após aprovação, é a **Fase 12 — Sistema de Proximidade**.)*
 
 ---
 

@@ -4,6 +4,24 @@ Todas as mudanças notáveis do projeto são registradas neste arquivo em ordem 
 
 ---
 
+## [0.5.0-integration] — 2026-12-24
+
+### Fase 11 — Integração & Container Único Concluída (`MVP-12`–`MVP-13` · Security Gate F11)
+
+- **Commit base (sem push):** `2e2a619` (Fase 10 — Design System e páginas core do MVP).
+- **Contrato tipado `OpenAPI → TypeScript` (`MVP-12`):** criado `scripts/export_openapi.py` (JSON determinístico em `frontend/openapi.json` sem conectar ao banco), adicionado script `generate:api-types` (`openapi-typescript 7.13.0` → `frontend/src/shared/api/generated.ts`) e criado `frontend/src/shared/api/contractCheck.ts` validando 37 schemas em tempo de compilação com **zero divergências** e **zero drift** (`SHA-256` idênticos).
+- **PWA, Service Worker e cabeçalhos (`MVP-13`):** gerados ícones locais `#9B3447`/`#FAF8F5` (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`), criado `frontend/public/sw-purge.js` (`PURGE_USER_CACHE` preservando `workbox-precache*`), configurado `VitePWA` (`injectRegister: null`, `registerSw.ts` em `PROD`, `manifest`, `navigateFallbackDenylist` e `NetworkOnly` em `/api`, `/api/*`, `/healthz`, `/readyz`), atualizados `Cache-Control` em `middleware.py`/`main.py` (`no-store` API/health, `immutable` `/assets/`, `no-cache` shell/SW/manifest/`theme-init.js`) e adicionado `HEALTHCHECK` no `infrastructure/Dockerfile` multi-stage não-root.
+- **Testes e Security Gate F11 (verificação independente):**
+  - **Backend:** `ruff` limpo (`app`, `tests`, `scripts/export_openapi.py`), `bandit -ll` **0 achados High/Medium**, `pytest` **`71 passed, 0 failed, 0 skipped`** em `postgres:16-alpine` (`127.0.0.1:5433/entrenos_test`, incluindo `test_single_container_contract.py`).
+  - **Frontend:** `lint` e `typecheck` (`tsc -b --noEmit` + `contractCheck.ts`) **0 erros/warnings**, `vitest` **`8 arquivos / 35 passed`** (incluindo `pwaConfig.test.ts`), `dist/index.html` sem inline e carregando `/theme-init.js` + `/manifest.webmanifest`.
+  - **Bundle gzip (`npm run build`):** JS **`99.92 KiB`** (`102.32 kB`), CSS **`4.28 KiB`** (`4.39 kB`), `index.html` `0.33 KiB`, `theme-init.js` `0.36 KiB` — **total Home: `104.89 KiB`** (`107.41 kB` ≤ `150 KB`); `sw.js` `0.95 KiB`, `sw-purge.js` `0.34 KiB`, `manifest.webmanifest` `0.22 KiB`.
+  - **Container único Docker (`ARQ-08`):** `entre-nos:f11-smoke` (`305 MB`), usuário não-root `uid=999(app)`, sem Node na imagem final (`NO_NODE`) e **smoke test HTTP ponta a ponta aprovado** (`/healthz`, `/readyz`, SPA, `/theme-init.js`, `/sw.js`, `/manifest.webmanifest`, `404 JSON` em `/api/v1/nao-existe`, registro A/B → convite → preview → aceite → home → data → export JSON → exclusão A/B `204`).
+
+### Próxima Etapa
+- **Fase 12 — Sistema de Proximidade (QR Dinâmico + Código Curto)** *(aguardando aprovação do proprietário)*.
+
+---
+
 ## [0.4.0-frontend] — 2026-12-24
 
 ### Fase 10 — Frontend Concluído e Verificado (`MVP-09`–`MVP-11` · Security Gate F10)

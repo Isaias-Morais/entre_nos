@@ -44,6 +44,7 @@ _NO_CACHE_PATHS = frozenset(
         "/",
         "/index.html",
         "/sw.js",
+        "/sw-purge.js",
         "/manifest.webmanifest",
         "/theme-init.js",
     }
@@ -258,7 +259,7 @@ class SecurityHeadersMiddleware:
                         HSTS_VALUE.encode("latin-1"),
                     )
 
-                if path.startswith("/api/v1/") or path in {"/healthz", "/readyz"}:
+                if path == "/api" or path.startswith("/api/") or path in {"/healthz", "/readyz"}:
                     _upsert_header(headers, b"cache-control", b"no-store")
                 elif path.startswith("/assets/"):
                     _upsert_header(

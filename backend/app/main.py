@@ -24,6 +24,9 @@ from app.modules.reunions.router import router as reunions_router
 
 _API_FALLBACK_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"]
 _DEFAULT_STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
+_NO_CACHE_STATIC_FILES = frozenset(
+    {"sw.js", "sw-purge.js", "manifest.webmanifest", "theme-init.js", "index.html"}
+)
 
 
 @asynccontextmanager
@@ -37,7 +40,12 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
         dispose_engine()
 
 
-def _resolve_static_dir() -> Path | None:
+def _resolve_static_dir(static_dir_override: Path | None = None) -> Path | None:
+    if static_dir_override is not None:
+        resolved = static_dir_override.resolve()
+        if (resolved / "index.html").is_file():
+            return resolved
+        return None
     candidates = (Path("/app/static"), _DEFAULT_STATIC_DIR)
     for candidate in candidates:
         if (candidate / "index.html").is_file():
@@ -45,7 +53,7 @@ def _resolve_static_dir() -> Path | None:
     return None
 
 
-def create_app() -> FastAPI:
+def create_app(static_dir_override: Path | None = None) -> FastAPI:
     """Cria e compõe a aplicação FastAPI completa."""
     is_production = os.getenv("ENV") == "production"
     configure_logging(os.getenv("LOG_LEVEL", "INFO"))
@@ -109,7 +117,7 @@ def create_app() -> FastAPI:
             message="Recurso não encontrado.",
         )
 
-    static_dir = _resolve_static_dir()
+    static_dir = _resolve_static_dir(static_dir_override)
     if static_dir is not None:
         assets_dir = static_dir / "assets"
         if assets_dir.is_dir():
@@ -131,8 +139,16 @@ def create_app() -> FastAPI:
             if full_path:
                 candidate = (static_dir / full_path).resolve()
                 if candidate.is_relative_to(static_dir) and candidate.is_file():
-                    return FileResponse(str(candidate))
-            return FileResponse(str(static_dir / "index.html"))
+                    headers = (
+                        {"Cache-Control": "no-cache"}
+                        if full_path in _NO_CACHE_STATIC_FILES
+                        else None
+                    )
+                    return FileResponse(str(candidate), headers=headers)
+            return FileResponse(
+                str(static_dir / "index.html"),
+                headers={"Cache-Control": "no-cache"},
+            )
 
     return application
 

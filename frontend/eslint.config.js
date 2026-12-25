@@ -46,7 +46,7 @@ const featureBoundaryConfigs = FEATURES.map((feature) => {
 });
 
 export default tseslint.config(
-  { ignores: ['dist', 'dev-dist', 'node_modules'] },
+  { ignores: ['dist', 'dev-dist', 'node_modules', 'src/shared/api/generated.ts'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -76,6 +76,15 @@ export default tseslint.config(
     },
     rules: {
       'no-unused-vars': ['error', { caughtErrors: 'none' }],
+    },
+  },
+  {
+    files: ['public/sw-purge.js'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 2018,
+      sourceType: 'script',
+      globals: globals.serviceworker,
     },
   },
   {

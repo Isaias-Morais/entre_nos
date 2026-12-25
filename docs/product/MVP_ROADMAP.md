@@ -1,7 +1,7 @@
 # Roadmap e Backlog do MVP — Entre Nós
 
 > **Fase de origem:** Fase 7 — *Planejamento do MVP* (com adendo obrigatório de **Temas Claro e Escuro** em `ADR-013`).
-> **Status atual (`2026-12-24`):** **Fase 10 concluída e verificada pelo Security Gate F10 — aguardando aprovação para Fase 11 (Integração & Container Único).** Fases 1–10 finalizadas (`MVP-01`–`MVP-11`).
+> **Status atual (`2026-12-24`):** **Fase 11 concluída e verificada pelo Security Gate F11 — aguardando aprovação para Fase 12 (Sistema de Proximidade: QR Dinâmico + Código Curto).** Fases 1–11 finalizadas (`MVP-01`–`MVP-13`).
 > **Nota didática sobre esforço:** estimativas relativas evitam falsas promessas de horas durante o aprendizado: **`P`** = pequeno (`1–2` sessões), **`M`** = médio (`3–5` sessões), **`G`** = grande (`6+` sessões ou maior risco técnico). **Fatias verticais** entregam valor verificável a cada marco.
 
 ---
@@ -31,11 +31,11 @@
 | **MVP-10** | Features `auth` + `pair`: `/entrar`, `/cadastro` (aviso transparente sem *"esqueci minha senha"* + `autocomplete`), `/conectar`, `/convite#<token>` (limpeza por `replaceState` + `location.state`), aviso *in-app browser*, prévia sem e-mail e erros genéricos. | `RF-01..09`, `RF-27`, `US-01..03`, `RNF-SUP-02`, `R9`, `R10` | M | **Concluído** |
 | **MVP-11** | Features `home` + `history` + `privacy`: `/` (vazio, futura + fuso parceiro, ultrapassada, `Reencontro hoje!`, *offline* leitura, conflito `409 version`), `/historico`, `/vinculos-anteriores` (*"Parceiro anterior"*, `Voltar` dinâmico), `/privacidade` (`≤ 1` tela de transparência + 3 cartões separados + alternador de tema). | `RF-10..15`, `RF-22..26`, `RF-28..30`, `US-04..06`, `US-09..12`, `RNF-SUP-03..05`, `R9`, `R10` | G | **Concluído** |
 
-### Fase 11 — Integração (Contrato Tipado & Container Único)
+### Fase 11 — Integração (Contrato Tipado & Container Único) *(concluída)*
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **MVP-12** | Pipeline **`OpenAPI → openapi-typescript → tsc --noEmit`** e integração real frontend ↔ backend de todos os fluxos de auth, convite, Home, histórico e LGPD (sem UI otimista crítica). | `RF-01..15`, `RF-22..30`, `R2`, `R7`, `R8`, `R9`, `ADR-017` | M | Pendente |
-| **MVP-13** | Empacotar **Container único** (Dockerfile multi-stage não-root: build Vite `dist/` servido pelo FastAPI), fallback SPA que **nunca** engole `/api/*` (`404 JSON`), cabeçalhos **CSP estrita** (`script-src 'self'; style-src 'self'; media-src 'self' blob:`), `theme-init.js` sem *FOUC* e Service Worker `NetworkOnly` em `/api/v1/*` + `PURGE_USER_CACHE` no logout/exclusão. | `RF-24`, `RNF-OPE-03`, `R10`, `ADR-011`, `ADR-017` | M | Pendente |
+| **MVP-12** | Pipeline **`OpenAPI → openapi-typescript → tsc --noEmit`** e integração real frontend ↔ backend de todos os fluxos de auth, convite, Home, histórico e LGPD (sem UI otimista crítica). | `RF-01..15`, `RF-22..30`, `R2`, `R7`, `R8`, `R9`, `ADR-017` | M | **Concluído** |
+| **MVP-13** | Empacotar **Container único** (Dockerfile multi-stage não-root: build Vite `dist/` servido pelo FastAPI), fallback SPA que **nunca** engole `/api/*` (`404 JSON`), cabeçalhos **CSP estrita** (`script-src 'self'; style-src 'self'; media-src 'self' blob:`), `theme-init.js` sem *FOUC* e Service Worker `NetworkOnly` em `/api/v1/*` + `PURGE_USER_CACHE` no logout/exclusão. | `RF-24`, `RNF-OPE-03`, `R10`, `ADR-011`, `ADR-017` | M | **Concluído** |
 
 ### Fase 12 — Sistema de Proximidade (QR Dinâmico + Código Curto)
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |

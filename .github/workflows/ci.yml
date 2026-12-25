@@ -16,9 +16,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# Nota: verificação de drift OpenAPI -> openapi-typescript e smoke test do
-# Container único Docker serão ativados na Fase 11 (MVP-12 / MVP-13).
-
 jobs:
   secret-scan:
     name: Secret Scan (gitleaks)
@@ -134,3 +131,53 @@ jobs:
 
       - name: Run npm audit (production high+)
         run: npm audit --omit=dev --audit-level=high
+
+  openapi-drift:
+    name: OpenAPI → TypeScript Drift Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "backend/.[dev]"
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Regenerate OpenAPI schema and TypeScript types
+        run: |
+          python scripts/export_openapi.py
+          npm --prefix frontend run generate:api-types
+
+      - name: Verify zero contract drift
+        run: git diff --exit-code frontend/openapi.json frontend/src/shared/api/generated.ts
+
+  docker-smoke:
+    name: Docker Single-Container Smoke Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build single-container image
+        run: docker build -f infrastructure/Dockerfile -t entre-nos:ci-smoke .
+
+      - name: Verify non-root user and absence of Node.js
+        run: |
+          UID_VAL="$(docker run --rm entre-nos:ci-smoke id -u)"
+          echo "Container UID: ${UID_VAL}"
+          test "${UID_VAL}" != "0"
+          docker run --rm entre-nos:ci-smoke sh -c '! command -v node'
