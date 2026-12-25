@@ -1,0 +1,64 @@
+# CHANGELOG — Entre Nós
+
+Todas as mudanças notáveis do projeto são registradas neste arquivo em ordem cronológica reversa, seguindo o padrão de documentação por fase/marco (`RNF-DOC-03`).
+
+---
+
+## [0.3.0-backend] — 2026-12-24
+
+### Fase 9 — Backend Concluído e Verificado (`MVP-04`–`MVP-08` · Security Gate F9)
+
+- **Core, banco e migração inicial (`MVP-04`):** SQLAlchemy 2.0 síncrono (`psycopg` v3, `pool_size=5`, `max_overflow=3`, `pool_pre_ping=True`), 10 modelos ORM (`users`, `user_sessions`, `pairs`, `pair_members`, `planned_meetings`, `invites`, `reunion_sessions`, `reunion_qr_tokens`, `reunions`, `idempotency_keys`), migração Alembic `0001_initial_schema` 100% reversível, `24` endpoints em `/api/v1/*`, `23` códigos de erro canônicos, pipeline de middlewares (CSP estrita, `X-Request-ID`, limite `64 KB`, logs JSON com redação automática), rate limiter LRU (`10k`), `IdempotencyManager` (`48 h`), `/healthz`, `/readyz` e fallback `404 JSON` para `/api/*`.
+- **Módulo `auth` (`MVP-05`):** `register`, `login`, `logout` e perfil (`GET/PATCH /me`); Argon2id (`m=19456 KiB, t=2, p=1`, senha `10–128`) sob `BoundedSemaphore` **fora** do pool (`503 SERVER_BUSY`), dummy hash em tempo constante (`CAS-01`), sessão opaca `14 d` (`SHA-256`) em cookie `HttpOnly; SameSite=Lax` e CSRF HMAC determinístico.
+- **Módulo `pairs` (`MVP-06`):** convites por link longo (`SHA-256`, `24 h`), prévia sem e-mail (`POST /invites/preview`), aceite atômico `SELECT ... FOR UPDATE` (`pair_members` slots `1`/`2`), vínculos anteriores (*"Parceiro anterior"* se anonimizado) e encerramento cancelando sessão aberta e limpando próxima data.
+- **Módulo `meetings` (`MVP-07`):** CRUD da próxima data (`planned_meetings`) com controle otimista `version` (`409 MEETING_VERSION_CONFLICT`), `NOW()` UTC do PostgreSQL e composição da Home (`Reencontro hoje!` `< 24 h` UTC, atrasada sem auto-encerramento).
+- **Módulos `reunions` e `privacy` (`MVP-08`):** `PresenceEvidenceVerifier` (`QrTokenVerifier` `20 s` + `5 s` *grace* invisível / `ShortCodeVerifier` `8 chars` HMAC), `failed_attempts` (`0..5`) persistido no PostgreSQL, regra `48 h` (`PLANNED` vs. `SURPRISE`), histórico `reunions` *append-only* zero PII, export JSON com *allowlist* (`RFP-03`) e Alternativa D (anonimização unilateral irreversível vs. *hard delete* bilateral, com `DELETE` físico de `invites` e `users`).
+- **Correções e ambiente:** ajustado `backend/alembic/env.py` para `fileConfig(..., disable_existing_loggers=False)` evitando silenciar o logger JSON `entre_nos`; `docker-compose.yml` ajustado para `127.0.0.1:${POSTGRES_PORT:-5432}:5432` (default `5432`, teste local executado em `5433`).
+- **Security Gate F9 (verificação independente):** `ruff check app tests` limpo, `bandit -r app -ll` **0 achados High/Medium**, `pytest tests -v` **`66 passed, 0 failed, 0 skipped`** em **`postgres:16-alpine` (16.16)** (porta local `5433`, cobrindo `DB-01..08`, `CAS-01..16`, `test_api_flows` e `test_config_failfast`), zero SQL em `router.py`, zero `.commit()` em `repository.py` e zero SQLite nos testes.
+
+### Próxima Etapa
+- **Fase 10 — Frontend (React + TS + Vite + Tailwind · Claro + Escuro)** *(aguardando aprovação do proprietário)*.
+
+---
+
+## [0.2.0-env] — 2026-12-24
+
+### Fase 8 — Preparação do Ambiente Concluída (`MVP-01`, `MVP-02`, revisão final de `MVP-03`)
+
+- **Estrutura oficial do repositório:** consolidadas as pastas `.github/{ISSUE_TEMPLATE,workflows}`, `backend/`, `frontend/`, `infrastructure/`, `scripts/` e `tests/{e2e,perf}` (sem modelos ORM das 10 tabelas, regras de negócio ou telas completas).
+- **Infraestrutura e segurança base (`MVP-02`):** criados `.gitignore`, `.env.example` (somente placeholders seguros), `docker-compose.yml` (`postgres:16-alpine` restrito a `127.0.0.1:5432:5432` com `healthcheck`) e `infrastructure/Dockerfile` multi-stage não-root (`node:20-alpine` → `python:3.12-slim`).
+- **Skeletons backend e frontend:** base mínima de configuração *fail-fast* (FastAPI + SQLAlchemy 2.0 sync/`psycopg` v3, pool `≤ 8`, Alembic sem credenciais hardcoded) e PWA React + TS + Vite + Tailwind com proxy local, `eslint.config.js` (`no-restricted-imports`), `public/theme-init.js` externo síncrono (`'self'`) e `index.html` sem inline.
+- **GitHub, templates e CI gratuita (`MVP-01`):** adicionados `.github/ISSUE_TEMPLATE/` (`config.yml`, `bug_report.yml`, `feature_request.yml`, `task.yml`, `security_report.md`), `.github/PULL_REQUEST_TEMPLATE.md` (checklist oficial de 5 itens) e `.github/workflows/ci.yml` (`secret-scan` com `gitleaks`, `backend` com `postgres:16-alpine`, `ruff`, `bandit`, `pytest` e `pip-audit`, `frontend` com `lint`, `typecheck`, `test`, `build` e `npm audit --omit=dev --audit-level=high`).
+- **Revisão documental (`MVP-03`):** ajustado cabeçalho `### 4.5 Confiabilidade e Resiliência (RNF-CON)` em `docs/product/REQUIREMENTS.md`, atualizados status em `docs/product/MVP_ROADMAP.md` e bloco de status em `README.md`.
+
+### Próxima Etapa
+- **Fase 9 — Implementação do Backend** *(aguardando aprovação do proprietário)*.
+
+---
+
+## [0.1.0-discovery] — 2026-12-24
+
+### Pré-Desenvolvimento Concluído (Fases 1 a 7) e Documentação Materializada
+
+#### Renomeação do Diretório do Projeto
+- Diretório oficial renomeado de `contagem_regressiva` para **`entre_nos`** (`c:\Users\isaia\PycharmProjects\entre_nos\`).
+
+#### Documentação Física Materializada (adiantamento de `MVP-03`)
+- Criação da estrutura completa de documentação em `docs/` (`product/`, `architecture/`, `design/`, `security/`, `testing/`, `DECISIONS/` com `ADR-001`–`ADR-018` e este `CHANGELOG.md`) + `README.md` na raiz — **sem código de aplicação** (início na Fase 8).
+
+#### Adendo Obrigatório — Temas Claro e Escuro (`ADR-013` atualizado)
+- **Alterado:** o MVP passa a suportar **dois temas — Claro (`#FAF8F5` / `#9B3447`) e Escuro (`#141615` / `#E58093`) — além da opção `Sistema`** (`prefers-color-scheme`).
+- **Segurança/UX:** preferência salva apenas no cliente na chave `localStorage` **`entre-nos-theme`** (`allowlist: ['system', 'light', 'dark']`), carregada via script externo síncrono **`public/theme-init.js`** (compatível com **`script-src 'self'`**, sem script inline). Zero coluna extra no PostgreSQL.
+- **QR Code:** permanece sempre **`#000000` sobre `#FFFFFF` puro com *quiet zone* ≥ 16 px** mesmo no tema escuro, garantindo leitura confiável em câmeras Android e iOS.
+
+#### Resumo por Fase Aprovada
+- **Fase 1 — Product Discovery:** problema, personas (foco em casais à distância), proposta de valor, MVP vs. não-escopo, 11 objetivos × 10 Regras Invioláveis, estratégia PWA pura (Opção C → A) e decisões de custo zero (`R$ 0,00/mês`), incluindo Alternativa D (R6 × R10) e estrutura de `docs/` por domínio.
+- **Fase 2 — Requisitos Funcionais:** catálogo `RF-01`–`RF-30`, regras de negócio `RN-01`–`RN-14`, `US-01`–`US-12` (*Dado/Quando/Então*), limpeza condicional da próxima data (`≤ 48 h`), adiamento de *"esqueci minha senha"*, parâmetros oficiais (QR `20 s + 5 s grace`, sessão/código `3 min / 8 chars / 5 erros`, login `14 d`, `Idempotency-Key` `48 h`, `version` otimista) e seção *"Vínculos anteriores"*.
+- **Fase 3 — Requisitos Não Funcionais:** `RNF-OPE`, `RNF-SUP`, `RNF-DOC`, `RNF-DES`, `RNF-CON`, `RNF-MAN`, `RNF-UX` e `RNFS` mensuráveis; topologia **Container único** (*same-origin*), **`NOW()` UTC** do PostgreSQL, rotinas gratuitas GitHub Actions (`pg_dump` `14 d`, limpezas `48 h / 7 d / 30 d`), polling `2,5–3 s` (`60 req/min` usuário / `100 req/min` IP), *cold start* `> 3 s` / timeout `45 s`, Argon2id `m=19456 KiB, t=2, p=1` e `SUS ≥ 75`.
+- **Fase 4 — Modelagem de Dados:** 10 tabelas PostgreSQL (`users`, `user_sessions`, `pairs`, `pair_members` com `slot IN (1,2)`, `planned_meetings` com `version`, `invites`, `reunion_sessions`, `reunion_qr_tokens`, `reunions` *append-only* zero PII e `idempotency_keys`), `UUIDv4`, `VARCHAR + CHECK`, prova coluna a coluna da Alternativa D (LGPD), contrato Export JSON (`RFP-03`) e testes obrigatórios em `postgres:16-alpine`.
+- **Fase 5 — Arquitetura de Software:** monólito modular FastAPI com **SQLAlchemy 2.0 Síncrono (`def` + `psycopg` v3, pool `≤ 8`)**, `PresenceEvidenceVerifier`, pipeline de 11 camadas, semáforo Argon2id, CSRF HMAC determinístico, rate limiter híbrido (LRU `10k` + PG `5 erros`), catálogo `/api/v1/*` + `/convite#<token>` + `POST /api/v1/invites/preview`, `OpenAPI → openapi-typescript`, frontend por *features* + TanStack Query + `useServerClock` + SW `NetworkOnly` + `ADR-001`–`ADR-018`.
+- **Fase 6 — UX/UI e Prototipagem:** Design System enxuto, *system font stack* (`0 KB`), paleta Claro verificada WCAG 2.1 AA, 13 componentes, mapa SPA, 6 wireframes mobile-first (`360 px`), microcopy oficial pt-BR (*afetuoso e direto*), bibliotecas leves (`qrcode`/`uqr` + `qr-scanner` *lazy*) e 6 harmonizações de segurança/A11y.
+- **Fase 7 — Planejamento do MVP:** roadmap/backlog `MVP-01`–`MVP-22` (Fases 8–16), DoR/DoD em 9 passos, árvore oficial `entre_nos/`, caminho crítico, Git Flow simplificado, *Security Gates* F8–F16, paleta **Tema Escuro** verificada matematicamente (nível AA/AAA), QA incremental F8–F16 e `ADR-013` atualizado.
+
+### Próxima Etapa
+- **Fase 8 — Preparação do Ambiente:** inicializar Git, `docker-compose.yml` (`postgres:16-alpine` em `127.0.0.1:5432:5432`), `.env.example`, CI básica gratuita e revisão do `MVP-03`.
