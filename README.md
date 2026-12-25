@@ -4,8 +4,8 @@ Aplicação **mobile-first (PWA)** pensada para **exatamente duas pessoas** — 
 
 O principal diferencial é o **reencontro compartilhado com confirmação mútua e evidência de presença validada no servidor**: a contagem de distância só é encerrada quando os dois participam ativamente, evitando cliques unilaterais, manipulações de relógio ou registros duplicados.
 
-> **Status atual do projeto:** **Fase 13 (Testes Automatizados e Correções — `MVP-16`–`MVP-17`) concluída e verificada pelo Security Gate F13** (`77/77` pytest, `51/51` Vitest, E2E `US-01→US-12` e carga OK, fix headers em `500`).  
-> **Próxima etapa:** **Fase 14 — Auditoria de Segurança e Qualidade** (após aprovação).  
+> **Status atual do projeto:** **Fase 14 (Auditoria de Segurança e Qualidade — `MVP-18`–`MVP-19`) concluída e verificada pelo Security Gate F14** (`40/40` WCAG AA Claro/Escuro, Argon2id `5x` em `256 MB` sem OOM, `0` CVEs prod npm).  
+> **Próxima etapa:** **Fase 15 — Homologação em Dispositivos Reais (`1 Android + 1 iOS`, `SUS ≥ 75`)** (após aprovação).  
 > **Orçamento do MVP:** **R$ 0,00/mês** (100% tecnologias abertas, Container único e rotinas gratuitas).
 
 ---
@@ -67,7 +67,7 @@ entre_nos/                              # Raiz do repositório Git
 └── README.md                           # Este guia inicial
 ```
 
-*(Nota: as Fases 8–13 foram concluídas e verificadas pelos Security Gates F8–F13 — `77/77` pytest em `postgres:16-alpine`, `51/51` Vitest sem warnings, E2E `US-01→US-12`, latências p95 dentro da meta e correção real de headers em HTTP `500`; a próxima etapa, após aprovação, é a **Fase 14 — Auditoria de Segurança e Qualidade**.)*
+*(Nota: as Fases 8–14 foram concluídas e verificadas pelos Security Gates F8–F14 — `77/77` pytest em `postgres:16-alpine`, `58/58` Vitest, `40/40` pares WCAG AA Claro/Escuro, stress `ENV=production` `256 MB` sem OOM e `0` CVEs prod npm; a próxima etapa, após aprovação, é a **Fase 15 — Homologação em Dispositivos Reais**.)*
 
 ---
 

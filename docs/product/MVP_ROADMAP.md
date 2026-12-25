@@ -1,7 +1,7 @@
 # Roadmap e Backlog do MVP — Entre Nós
 
 > **Fase de origem:** Fase 7 — *Planejamento do MVP* (com adendo obrigatório de **Temas Claro e Escuro** em `ADR-013`).
-> **Status atual (`2026-12-25`):** **Fase 13 concluída e verificada pelo Security Gate F13 — aguardando aprovação para Fase 14 (Auditoria de Segurança e Qualidade).** Fases 1–13 finalizadas (`MVP-01`–`MVP-17`).
+> **Status atual (`2026-12-25`):** **Fase 14 concluída e verificada pelo Security Gate F14 — aguardando aprovação para Fase 15 (Homologação em Dispositivos Reais).** Fases 1–14 finalizadas (`MVP-01`–`MVP-19`).
 > **Nota didática sobre esforço:** estimativas relativas evitam falsas promessas de horas durante o aprendizado: **`P`** = pequeno (`1–2` sessões), **`M`** = médio (`3–5` sessões), **`G`** = grande (`6+` sessões ou maior risco técnico). **Fatias verticais** entregam valor verificável a cada marco.
 
 ---
@@ -49,11 +49,11 @@
 | **MVP-16** | Regressão completa em **PostgreSQL real (`postgres:16-alpine`)**: `TF-01..08`, `DB-01..08` (concorrência `FOR UPDATE`, `upgrade → downgrade → upgrade`), `ARQ-01..10` e `CAS-01..16` (incluindo anonimização unilateral vs. *hard delete* bilateral). | `RF-01..30`, `R1..R10`, `ADR-014` | G | **Concluído** |
 | **MVP-17** | Testes frontend (`vitest`), carga leve de polling / *cold start* (`k6`/Locust), orçamento de bundle + **Lighthouse** (4G throttling) e correção de defeitos encontrados. | `RF-21`, `RF-24`, `RNF-SUP-01`, `ADR-003`, `ADR-017` | M | **Concluído** |
 
-### Fase 14 — Auditoria de Segurança e Qualidade
+### Fase 14 — Auditoria de Segurança e Qualidade *(concluída)*
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **MVP-18** | Varredura gratuita (`pip-audit`, `npm audit --omit=dev`, `ruff`, `bandit`, `gitleaks`), revisão OWASP/CSP/headers/CSRF, stress de semáforo Argon2id em RAM `256–512 MB`, *rate limit* e redação de logs JSON. | `RNF-OPE-01`, `R1..R10`, `ADR-006`, `ADR-015`, `ADR-018` | M | Pendente |
-| **MVP-19** | Auditoria **WCAG 2.1 AA nos dois temas (`Claro` + `Escuro`)**: contraste, daltonismo, foco visível, zoom **`200%`** em `360 px`, `aria-live`, `prefers-reduced-motion` e revisão de microcopy. | `RNF-SUP-02..05`, `R9`, `ADR-013` | M | Pendente |
+| **MVP-18** | Varredura gratuita (`pip-audit`, `npm audit --omit=dev`, `ruff`, `bandit`, `gitleaks`), revisão OWASP/CSP/headers/CSRF, stress de semáforo Argon2id em RAM `256–512 MB`, *rate limit* e redação de logs JSON. | `RNF-OPE-01`, `R1..R10`, `ADR-006`, `ADR-015`, `ADR-018` | M | **Concluído** |
+| **MVP-19** | Auditoria **WCAG 2.1 AA nos dois temas (`Claro` + `Escuro`)**: contraste, daltonismo, foco visível, zoom **`200%`** em `360 px`, `aria-live`, `prefers-reduced-motion` e revisão de microcopy. | `RNF-SUP-02..05`, `R9`, `ADR-013` | M | **Concluído** |
 
 ### Fase 15 — Homologação em Dispositivos Reais
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |

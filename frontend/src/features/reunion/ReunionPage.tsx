@@ -616,6 +616,7 @@ export function ReunionPage() {
         <StatusBanner
           variant="info"
           politeness="off"
+          className="tabular-nums"
           message={`Aguardando · ${sessionCountdown}`}
         />
       );
@@ -625,6 +626,7 @@ export function ReunionPage() {
         <StatusBanner
           variant="info"
           politeness="off"
+          className="tabular-nums"
           message={`Sessão aberta · ${sessionCountdown}`}
         />
       );

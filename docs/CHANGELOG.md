@@ -4,6 +4,24 @@ Todas as mudanças notáveis do projeto são registradas neste arquivo em ordem 
 
 ---
 
+## [0.8.0-audit] — 2026-12-25
+
+### Fase 14 — Auditoria de Segurança e Qualidade Concluída (`MVP-18`–`MVP-19` · Security Gate F14)
+
+- **Commit base (sem push):** `7034c47` (Fase 13 — regressão, E2E, performance e fix de headers em HTTP `500`).
+- **Relatório completo:** criado [docs/security/AUDIT_F14.md](security/AUDIT_F14.md) consolidando evidências de `MVP-18` e `MVP-19`.
+- **Auditoria de segurança e stress `256 MB` RAM (`MVP-18`):**
+  - **SAST e histórico Git:** `ruff` limpo (`app`, `tests`, `tests/e2e`, `tests/perf`, `scripts/export_openapi.py`); `bandit -r app` com **0 High, 0 Medium** e `1` Low falso positivo (`B105` em `pairs/service.py:106` `"token_already_issued": True`); varredura de `git log --all -p` (7 commits) com apenas `.env.example` versionado e **0 segredos reais**.
+  - **Container único `ENV=production` (`entre-nos:f13-smoke`):** *fail-fast* validado com placeholder (`exit 3`); headers de produção completos (`HSTS`, CSP estrita sem `blob:`/`eval`/inline, `nosniff`, `no-referrer`, `Permissions-Policy`, `DENY`, `no-store`); `/docs`, `/redoc` e `/openapi.json` ocultos em produção; cookie `Secure; HttpOnly; SameSite=lax`; stress **Argon2id `5x` concorrentes em `256 MB` RAM** (`5x 200`, `162.8 MiB / 256 MiB = 63.58%`, `OOMKilled=false`, `/healthz` `200`); `14/14` logs `stdout` JSON com `route_template` e **0 vazamentos**.
+  - **Supply chain:** `npm audit --omit=dev --audit-level=high` **`0 vulnerabilities`** (`8` avisos somente em `devDependencies`: `vitest`/`tinypool`, `jsdom`/`parse5`, `workbox-build`/`glob`); pendência ambiental registrada para `pip-audit` (TLS local no Windows Python `3.15.2`; validado diretamente no CI Linux `ubuntu-latest`).
+- **WCAG 2.1 AA Claro + Escuro, A11y e microcopy (`MVP-19`):** criados `scripts/audit_wcag_tokens.mjs` (**40/40 pares aprovados**, 20 Claro + 20 Escuro, QR `21.00:1`, sincronia `#faf8f5`/`#141615` com `theme-init.js`/`index.html`) e `frontend/tests/a11yAudit.test.ts` (7 testes; adicionado `tabular-nums` nos `StatusBanner` com `sessionCountdown` em `ReunionPage.tsx`).
+- **Suítes verdes:** `pytest` **`77 passed, 0 failed, 0 skipped`** (`postgres:16-alpine` `127.0.0.1:5433`), `vitest` **`11 arquivos / 58 passed`**, `lint`/`typecheck` **0 erros/warnings**, Home `105.59 KiB` gzip.
+
+### Próxima Etapa
+- **Fase 15 — Homologação em Dispositivos Reais (`MVP-20`)** *(aguardando aprovação do proprietário)*.
+
+---
+
 ## [0.7.0-qa] — 2026-12-25
 
 ### Fase 13 — Testes Automatizados e Correções Concluída (`MVP-16`–`MVP-17` · Security Gate F13)
