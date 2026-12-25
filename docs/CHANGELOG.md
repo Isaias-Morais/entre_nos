@@ -4,6 +4,22 @@ Todas as mudanças notáveis do projeto são registradas neste arquivo em ordem 
 
 ---
 
+## [0.7.0-qa] — 2026-12-25
+
+### Fase 13 — Testes Automatizados e Correções Concluída (`MVP-16`–`MVP-17` · Security Gate F13)
+
+- **Commit base (sem push):** `539a956` (Fase 12 — QR dinâmico, scanner *lazy* e código curto).
+- **Regressão backend e correção real de segurança (`MVP-16`):** criado `backend/tests/test_tf_and_arq_regression.py` (`ARQ-05` AST, `ARQ-02` 401/403/404/429/500, `TF-04`, `TF-05`, `TF-07` e stress Argon2id 5x). A suíte detectou e corrigiu falha real em HTTP **`500 INTERNAL_ERROR`** (exceção não tratada escapava de `SecurityHeadersMiddleware` até `ServerErrorMiddleware` do Starlette): extraído `build_security_headers()` em `backend/app/core/errors.py` (reaproveitado em `middleware.py`) garantindo `CSP`, `nosniff`, `no-referrer`, `Permissions-Policy`, `DENY`, `Cache-Control: no-store`, `HSTS` (em prod) e `X-Request-ID` também em `500`. Adicionado `path_separator = os` em `backend/alembic.ini` (eliminando 3 warnings do Alembic).
+- **Frontend QA, orçamento e E2E/carga (`MVP-17`):** adicionado `frontend/tests/offlinePurge.test.ts` (`ARQ-07`), eliminado warning `useLayoutEffect` em `reunion.test.ts` (`10 arquivos / 51 tests passed`, stderr limpo), criado `scripts/check_bundle_budget.mjs` (Home `105.59 KiB`, `JS` `100.20 KiB`, `CSS` `4.63 KiB`, `/reencontro + uqr` `13.43 KiB`, scanner *lazy* + worker `'self'` `15.69 KiB` gzip; zero inline/`blob:` worker), além de `tests/e2e/test_e2e_single_container.py` (`US-01 → US-12`), `tests/perf/load_test.py` e `tests/perf/k6_polling.js`.
+- **Resultados reais no Container único (`entre-nos:f13-smoke`) e PostgreSQL 16:**
+  - **Backend:** `ruff` limpo (`app`, `tests`, `tests/e2e`, `tests/perf`), `bandit -ll` **0 achados High/Medium**, `pytest` **`77 passed, 0 failed, 0 skipped`** em `postgres:16-alpine` (`127.0.0.1:5433/entrenos_test`).
+  - **E2E e Carga/Latência (`load_test.py`):** jornada `US-01 → US-12` aprovada; **todos os p95 dentro da meta** — `/healthz` `14.5 ms` (`≤ 25 ms`), `/readyz` `17.3 ms` (`≤ 150 ms`), `/api/v1/home` `30.9 ms` (`≤ 300 ms`), `PUT planned-meeting` `88.1 ms` (`≤ 450 ms`), `poll` de 2 clientes no mesmo IP `28.5 ms` com **`0` falsos `429`**, `confirm` (`FOR UPDATE`) `448.4 ms` (`≤ 700 ms`) e Argon2id `5x` concorrentes (`5x 200`, `healthz=[200, 200]`). Container temporário `entre_nos_e2e` removido ao final.
+
+### Próxima Etapa
+- **Fase 14 — Auditoria de Segurança e Qualidade (`MVP-18`–`MVP-19`)** *(aguardando aprovação do proprietário)*.
+
+---
+
 ## [0.6.0-proximity] — 2026-12-25
 
 ### Fase 12 — Sistema de Proximidade Concluído (`MVP-14`–`MVP-15` · Security Gate F12)

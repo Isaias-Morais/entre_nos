@@ -4,8 +4,8 @@ Aplicação **mobile-first (PWA)** pensada para **exatamente duas pessoas** — 
 
 O principal diferencial é o **reencontro compartilhado com confirmação mútua e evidência de presença validada no servidor**: a contagem de distância só é encerrada quando os dois participam ativamente, evitando cliques unilaterais, manipulações de relógio ou registros duplicados.
 
-> **Status atual do projeto:** **Fase 12 (Sistema de Proximidade — `MVP-14`–`MVP-15`) concluída e verificada pelo Security Gate F12** (`47/47` Vitest, Home `105.59 KiB`, QR `13.43 KiB`, scanner *lazy* `15.69 KiB` gzip, `worker-src 'self'`).  
-> **Próxima etapa:** **Fase 13 — Testes Automatizados e Correções** (após aprovação).  
+> **Status atual do projeto:** **Fase 13 (Testes Automatizados e Correções — `MVP-16`–`MVP-17`) concluída e verificada pelo Security Gate F13** (`77/77` pytest, `51/51` Vitest, E2E `US-01→US-12` e carga OK, fix headers em `500`).  
+> **Próxima etapa:** **Fase 14 — Auditoria de Segurança e Qualidade** (após aprovação).  
 > **Orçamento do MVP:** **R$ 0,00/mês** (100% tecnologias abertas, Container único e rotinas gratuitas).
 
 ---
@@ -67,7 +67,7 @@ entre_nos/                              # Raiz do repositório Git
 └── README.md                           # Este guia inicial
 ```
 
-*(Nota: as Fases 8–12 foram concluídas e verificadas pelos Security Gates F8–F12 — QR dinâmico + código curto + scanner *lazy* com `worker-src 'self'` estrito, `71/71` backend e `47/47` frontend; a próxima etapa, após aprovação, é a **Fase 13 — Testes Automatizados e Correções**.)*
+*(Nota: as Fases 8–13 foram concluídas e verificadas pelos Security Gates F8–F13 — `77/77` pytest em `postgres:16-alpine`, `51/51` Vitest sem warnings, E2E `US-01→US-12`, latências p95 dentro da meta e correção real de headers em HTTP `500`; a próxima etapa, após aprovação, é a **Fase 14 — Auditoria de Segurança e Qualidade**.)*
 
 ---
 

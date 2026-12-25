@@ -212,56 +212,62 @@ describe('QrPresenterCard', () => {
 
 describe('ReunionCelebrationCard', () => {
   it('renderiza as 3 variações oficiais da regra de 48 h', () => {
-    const plannedCleared = renderToStaticMarkup(
-      createElement(
-        MemoryRouter,
-        null,
-        createElement(ReunionCelebrationCard, {
-          confirmedAtUtc: '2026-12-25T15:00:00.000Z',
-          originType: 'PLANNED',
-          nextMeetingCleared: true,
-          preservedNextMeetingAtUtc: null,
-          timeZone: 'America/Sao_Paulo',
-        }),
-      ),
-    );
-    expect(plannedCleared).toContain('Reencontro confirmado pelos dois!');
-    expect(plannedCleared).toContain('Reencontro hoje!');
-    expect(plannedCleared).toContain(
+    act(() => {
+      root?.render(
+        createElement(
+          MemoryRouter,
+          null,
+          createElement(ReunionCelebrationCard, {
+            confirmedAtUtc: '2026-12-25T15:00:00.000Z',
+            originType: 'PLANNED',
+            nextMeetingCleared: true,
+            preservedNextMeetingAtUtc: null,
+            timeZone: 'America/Sao_Paulo',
+          }),
+        ),
+      );
+    });
+    expect(container?.textContent).toContain('Reencontro confirmado pelos dois!');
+    expect(container?.textContent).toContain('Reencontro hoje!');
+    expect(container?.textContent).toContain(
       'Vocês confirmaram juntos! Quando quiserem, é só marcar uma nova data.',
     );
 
-    const surprisePreserved = renderToStaticMarkup(
-      createElement(
-        MemoryRouter,
-        null,
-        createElement(ReunionCelebrationCard, {
-          confirmedAtUtc: '2026-12-25T15:00:00.000Z',
-          originType: 'SURPRISE',
-          nextMeetingCleared: false,
-          preservedNextMeetingAtUtc: '2027-01-10T20:00:00.000Z',
-          timeZone: 'America/Sao_Paulo',
-        }),
-      ),
-    );
-    expect(surprisePreserved).toContain(
+    act(() => {
+      root?.render(
+        createElement(
+          MemoryRouter,
+          null,
+          createElement(ReunionCelebrationCard, {
+            confirmedAtUtc: '2026-12-25T15:00:00.000Z',
+            originType: 'SURPRISE',
+            nextMeetingCleared: false,
+            preservedNextMeetingAtUtc: '2027-01-10T20:00:00.000Z',
+            timeZone: 'America/Sao_Paulo',
+          }),
+        ),
+      );
+    });
+    expect(container?.textContent).toContain(
       'Como o próximo encontro marcado está a mais de 48 horas, mantivemos essa data combinada.',
     );
 
-    const surpriseSimple = renderToStaticMarkup(
-      createElement(
-        MemoryRouter,
-        null,
-        createElement(ReunionCelebrationCard, {
-          confirmedAtUtc: '2026-12-25T15:00:00.000Z',
-          originType: 'SURPRISE',
-          nextMeetingCleared: false,
-          preservedNextMeetingAtUtc: null,
-          timeZone: 'America/Sao_Paulo',
-        }),
-      ),
-    );
-    expect(surpriseSimple).toContain(
+    act(() => {
+      root?.render(
+        createElement(
+          MemoryRouter,
+          null,
+          createElement(ReunionCelebrationCard, {
+            confirmedAtUtc: '2026-12-25T15:00:00.000Z',
+            originType: 'SURPRISE',
+            nextMeetingCleared: false,
+            preservedNextMeetingAtUtc: null,
+            timeZone: 'America/Sao_Paulo',
+          }),
+        ),
+      );
+    });
+    expect(container?.textContent).toContain(
       'Que bom! Esse reencontro surpresa já está salvo no histórico de vocês.',
     );
   });

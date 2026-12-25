@@ -12,32 +12,18 @@ from pydantic import ValidationError
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.core.config import get_settings
-from app.core.errors import REQUEST_ID_HEADER, ErrorCode, build_error_payload
+from app.core.errors import (
+    CONTENT_SECURITY_POLICY,
+    HSTS_VALUE,
+    PERMISSIONS_POLICY,
+    REQUEST_ID_HEADER,
+    ErrorCode,
+    build_error_payload,
+)
 from app.core.logging import log_access
 from app.core.rate_limit import GLOBAL_IP_LIMIT, rate_limiter
 
 MAX_PAYLOAD_BYTES = 64 * 1024  # 64 KB
-
-CONTENT_SECURITY_POLICY = (
-    "default-src 'self'; "
-    "script-src 'self'; "
-    "style-src 'self'; "
-    "img-src 'self' data: blob:; "
-    "connect-src 'self'; "
-    "font-src 'self'; "
-    "worker-src 'self'; "
-    "manifest-src 'self'; "
-    "media-src 'self' blob:; "
-    "object-src 'none'; "
-    "base-uri 'self'; "
-    "form-action 'self'; "
-    "frame-ancestors 'none'"
-)
-
-PERMISSIONS_POLICY = (
-    "camera=(self), geolocation=(), microphone=(), payment=(), usb=(), bluetooth=()"
-)
-HSTS_VALUE = "max-age=31536000; includeSubDomains"
 
 _NO_CACHE_PATHS = frozenset(
     {

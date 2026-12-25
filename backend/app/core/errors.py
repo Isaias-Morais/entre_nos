@@ -1,5 +1,6 @@
 """Envelope único de erro JSON e os 23 códigos canônicos (`API.md` seção 2)."""
 
+import os
 from enum import StrEnum
 from typing import Any
 from uuid import uuid4
@@ -7,11 +8,60 @@ from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import ValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.core.config import get_settings
 from app.core.logging import get_logger
 
 REQUEST_ID_HEADER = "X-Request-ID"
+
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self'; "
+    "img-src 'self' data: blob:; "
+    "connect-src 'self'; "
+    "font-src 'self'; "
+    "worker-src 'self'; "
+    "manifest-src 'self'; "
+    "media-src 'self' blob:; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'; "
+    "frame-ancestors 'none'"
+)
+PERMISSIONS_POLICY = (
+    "camera=(self), geolocation=(), microphone=(), payment=(), usb=(), bluetooth=()"
+)
+HSTS_VALUE = "max-age=31536000; includeSubDomains"
+
+
+def _is_production_mode() -> bool:
+    try:
+        return get_settings().env == "production"
+    except ValidationError:
+        return os.getenv("ENV", "development") == "production"
+
+
+def build_security_headers(
+    *,
+    is_production: bool,
+    cache_control: str | None = None,
+) -> dict[str, str]:
+    """Monta os headers de segurança obrigatórios (`ARQ-02`)."""
+    headers: dict[str, str] = {
+        "Content-Security-Policy": CONTENT_SECURITY_POLICY,
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Permissions-Policy": PERMISSIONS_POLICY,
+        "X-Frame-Options": "DENY",
+    }
+    if is_production:
+        headers["Strict-Transport-Security"] = HSTS_VALUE
+    if cache_control is not None:
+        headers["Cache-Control"] = cache_control
+    return headers
 
 
 class ErrorCode(StrEnum):
@@ -206,6 +256,10 @@ def register_exception_handlers(app: FastAPI) -> None:
             500,
             ErrorCode.INTERNAL_ERROR,
             "Ocorreu um erro interno. Tente novamente em instantes.",
+            headers=build_security_headers(
+                is_production=_is_production_mode(),
+                cache_control="no-store",
+            ),
         )
 
 

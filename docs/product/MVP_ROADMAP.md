@@ -1,7 +1,7 @@
 # Roadmap e Backlog do MVP — Entre Nós
 
 > **Fase de origem:** Fase 7 — *Planejamento do MVP* (com adendo obrigatório de **Temas Claro e Escuro** em `ADR-013`).
-> **Status atual (`2026-12-25`):** **Fase 12 concluída e verificada pelo Security Gate F12 — aguardando aprovação para Fase 13 (Testes Automatizados e Correções).** Fases 1–12 finalizadas (`MVP-01`–`MVP-15`).
+> **Status atual (`2026-12-25`):** **Fase 13 concluída e verificada pelo Security Gate F13 — aguardando aprovação para Fase 14 (Auditoria de Segurança e Qualidade).** Fases 1–13 finalizadas (`MVP-01`–`MVP-17`).
 > **Nota didática sobre esforço:** estimativas relativas evitam falsas promessas de horas durante o aprendizado: **`P`** = pequeno (`1–2` sessões), **`M`** = médio (`3–5` sessões), **`G`** = grande (`6+` sessões ou maior risco técnico). **Fatias verticais** entregam valor verificável a cada marco.
 
 ---
@@ -43,11 +43,11 @@
 | **MVP-14** | Fluxo **Pessoa A (`/reencontro`)**: gerador QR leve (`qrcode`/`uqr`) em **`#FFFFFF` / `#000000` puro + *quiet zone* ≥ 16 px (mesmo no tema escuro!)**, timer visual **`20 s`** (`5 s` *grace* invisíveis), código `XXXX-XXXX` **só em memória** (aviso pós-`F5`), cancelar em **1 toque** e polling `2,5–3 s` pausado em `document.hidden`. | `RF-16`, `RF-17`, `RF-20`, `RF-21`, `US-07`, `RN-09`, `R2`, `R5`, `R9`, `ADR-003`, `ADR-009`, `ADR-013` | G | **Concluído** |
 | **MVP-15** | Fluxo **Pessoa B (`/reencontro`)**: scanner ***lazy* `qr-scanner`** (`≤ 100 KB` gzip, `<video playsInline muted autoPlay>`) com cartão *just-in-time* da câmera + digitação de código curto (`autocomplete`/`autocorrect`/`spellcheck` desligados), tentativas restantes (`5 - failed_attempts`), confirmação consciente e celebração refletindo regra **`48 h`**. | `RF-18`, `RF-19`, `RF-25`, `US-08`, `US-09`, `RN-07..10`, `R1`, `R4`, `R5`, `R8`, `R10`, `ADR-002`, `ADR-016` | G | **Concluído** |
 
-### Fase 13 — Testes Automatizados e Correções
+### Fase 13 — Testes Automatizados e Correções *(concluída)*
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **MVP-16** | Regressão completa em **PostgreSQL real (`postgres:16-alpine`)**: `TF-01..08`, `DB-01..08` (concorrência `FOR UPDATE`, `upgrade → downgrade → upgrade`), `ARQ-01..10` e `CAS-01..16` (incluindo anonimização unilateral vs. *hard delete* bilateral). | `RF-01..30`, `R1..R10`, `ADR-014` | G | Pendente |
-| **MVP-17** | Testes frontend (`vitest`), carga leve de polling / *cold start* (`k6`/Locust), orçamento de bundle + **Lighthouse** (4G throttling) e correção de defeitos encontrados. | `RF-21`, `RF-24`, `RNF-SUP-01`, `ADR-003`, `ADR-017` | M | Pendente |
+| **MVP-16** | Regressão completa em **PostgreSQL real (`postgres:16-alpine`)**: `TF-01..08`, `DB-01..08` (concorrência `FOR UPDATE`, `upgrade → downgrade → upgrade`), `ARQ-01..10` e `CAS-01..16` (incluindo anonimização unilateral vs. *hard delete* bilateral). | `RF-01..30`, `R1..R10`, `ADR-014` | G | **Concluído** |
+| **MVP-17** | Testes frontend (`vitest`), carga leve de polling / *cold start* (`k6`/Locust), orçamento de bundle + **Lighthouse** (4G throttling) e correção de defeitos encontrados. | `RF-21`, `RF-24`, `RNF-SUP-01`, `ADR-003`, `ADR-017` | M | **Concluído** |
 
 ### Fase 14 — Auditoria de Segurança e Qualidade
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
