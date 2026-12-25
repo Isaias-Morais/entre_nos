@@ -1,7 +1,7 @@
 # Roadmap e Backlog do MVP — Entre Nós
 
 > **Fase de origem:** Fase 7 — *Planejamento do MVP* (com adendo obrigatório de **Temas Claro e Escuro** em `ADR-013`).
-> **Status atual (`2026-12-25`):** **Fase 14 concluída e verificada pelo Security Gate F14 — aguardando aprovação para Fase 15 (Homologação em Dispositivos Reais).** Fases 1–14 finalizadas (`MVP-01`–`MVP-19`).
+> **Status atual (`2026-12-25`):** **RC1 pronto — Fases 8–14 concluídas e verificadas (`MVP-01`–`MVP-19`); Fases 15 e 16 (`MVP-20`–`MVP-22`) preparadas aguardando execução real (piloto físico + deploy).**
 > **Nota didática sobre esforço:** estimativas relativas evitam falsas promessas de horas durante o aprendizado: **`P`** = pequeno (`1–2` sessões), **`M`** = médio (`3–5` sessões), **`G`** = grande (`6+` sessões ou maior risco técnico). **Fatias verticais** entregam valor verificável a cada marco.
 
 ---
@@ -55,16 +55,16 @@
 | **MVP-18** | Varredura gratuita (`pip-audit`, `npm audit --omit=dev`, `ruff`, `bandit`, `gitleaks`), revisão OWASP/CSP/headers/CSRF, stress de semáforo Argon2id em RAM `256–512 MB`, *rate limit* e redação de logs JSON. | `RNF-OPE-01`, `R1..R10`, `ADR-006`, `ADR-015`, `ADR-018` | M | **Concluído** |
 | **MVP-19** | Auditoria **WCAG 2.1 AA nos dois temas (`Claro` + `Escuro`)**: contraste, daltonismo, foco visível, zoom **`200%`** em `360 px`, `aria-live`, `prefers-reduced-motion` e revisão de microcopy. | `RNF-SUP-02..05`, `R9`, `ADR-013` | M | **Concluído** |
 
-### Fase 15 — Homologação em Dispositivos Reais
+### Fase 15 — Homologação em Dispositivos Reais *(preparada)*
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **MVP-20** | Sessão piloto com **dupla real (`1 Android + 1 iOS`)**: instalação PWA, leitura física de **QR em brilho baixo nos 2 temas**, *in-app browser* (WhatsApp/Instagram), *offline*/4G instável, coleta de **`SUS ≥ 75`** e ajustes finais. | `RF-16..26`, `US-01..12`, `R5`, `R9`, `R10`, `ADR-002`, `ADR-013` | M | Pendente |
+| **MVP-20** | Sessão piloto com **dupla real (`1 Android + 1 iOS`)**: instalação PWA, leitura física de **QR em brilho baixo nos 2 temas**, *in-app browser* (WhatsApp/Instagram), *offline*/4G instável, coleta de **`SUS ≥ 75`** e ajustes finais. | `RF-16..26`, `US-01..12`, `R5`, `R9`, `R10`, `ADR-002`, `ADR-013` | M | **Preparado** *(aguarda execução real)* |
 
-### Fase 16 — Deploy e Publicação Custo Zero
+### Fase 16 — Deploy e Publicação Custo Zero *(preparada)*
 | ID | Fatia / Entrega | Rastreabilidade | Esforço | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **MVP-21** | Escolher provedor PaaS/PostgreSQL gratuito (sem cartão se possível), publicar **Container único (`R$ 0,00/mês`)** com HTTPS/TLS `1.2+`/HSTS, variáveis de segredo e alertas de cota **`70% / 80%`**. | `RNF-OPE-01..04`, `ADR-011`, `ADR-012` | M | Pendente |
-| **MVP-22** | Ativar workflows **GitHub Actions**: `pg_dump` diário criptografado (`14 d`, `RPO ≤ 24 h / RTO ≤ 2 h`) + limpezas (`48 h` / `7 d` / `30 d`), executar `1` *restore drill* e fechar `docs/CHANGELOG.md` (tag `v1.0.0-mvp`). | `RNF-OPE-02`, `RNF-DOC-03`, `ADR-012` | M | Pendente |
+| **MVP-21** | Escolher provedor PaaS/PostgreSQL gratuito (sem cartão se possível), publicar **Container único (`R$ 0,00/mês`)** com HTTPS/TLS `1.2+`/HSTS, variáveis de segredo e alertas de cota **`70% / 80%`**. | `RNF-OPE-01..04`, `ADR-011`, `ADR-012` | M | **Preparado** *(aguarda execução real)* |
+| **MVP-22** | Ativar workflows **GitHub Actions**: `pg_dump` diário criptografado (`14 d`, `RPO ≤ 24 h / RTO ≤ 2 h`) + limpezas (`48 h` / `7 d` / `30 d`), executar `1` *restore drill* e fechar `docs/CHANGELOG.md` (tag `v1.0.0-mvp`). | `RNF-OPE-02`, `RNF-DOC-03`, `ADR-012` | M | **Preparado** *(aguarda execução real)* |
 
 > **Pós-MVP — Fases 17–18 *(fora deste backlog)*:** monitoramento contínuo e evolução; avaliação de **Capacitor + Bluetooth BLE nativo** (`BleHandshakeVerifier`) caso validado pelo uso real; **distância aproximada em km por cidade/região manual** (*opt-in*, sem GPS em tempo real, preservando a Regra 10 e custo R$ 0,00/mês); **troca de senha autenticada (sem SMTP)**; **Web Push**; recuperação de senha por e-mail (se houver serviço sustentável); widgets e ampliação de copy para amigos/familiares.
 

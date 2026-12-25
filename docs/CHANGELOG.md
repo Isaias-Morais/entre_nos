@@ -4,6 +4,25 @@ Todas as mudanças notáveis do projeto são registradas neste arquivo em ordem 
 
 ---
 
+## [0.9.0-rc1] — 2026-12-25
+
+### Release Candidate 1 — Preparação das Fases 15 e 16 (`MVP-20`–`MVP-22`)
+
+- **Commit base (sem push):** `4359d67` (Fase 14 — auditoria de segurança, stress `256 MB` RAM e WCAG 2.1 AA Claro/Escuro).
+- **Workflows gratuitos GitHub Actions (Fase 16):**
+  - `.github/workflows/cleanup-db.yml`: cron diário `04:00 UTC` + `workflow_dispatch` (com opção `dry_run`), executando `scripts/cleanup_expired.py` via secret `DATABASE_URL`.
+  - `.github/workflows/backup-pg.yml`: cron diário `03:00 UTC` + `workflow_dispatch`, `pg_dump` + `gzip` + `gpg` AES-256 (`--passphrase-fd 3`), retenção máxima **`14 dias`** (LGPD) e job `restore-drill` manual chamando `scripts/backup_verify.sh` contra `postgres:16-alpine` efêmero.
+- **Guias operacionais criados:**
+  - [docs/testing/PILOT_HOMOLOGATION_F15.md](testing/PILOT_HOMOLOGATION_F15.md) — roteiro da dupla piloto (`1 Android + 1 iOS`), 9 cenários cronometrados, QR em brilho baixo (25–30%) no Tema Escuro e questionário **SUS** oficial (`SUS ≥ 75`).
+  - [docs/architecture/DEPLOY_CHECKLIST_F16.md](architecture/DEPLOY_CHECKLIST_F16.md) — guia agnóstico de deploy gratuito (`R$ 0,00/mês`), variáveis de produção, verificação HTTPS/TLS `1.2+`/CSP `worker-src 'self'`, ativação dos workflows, gatilhos `70%/80%` e checklist `v1.0.0-mvp`.
+- **Scripts de operação e teste (`scripts/` e `backend/tests/`):** `cleanup_expired.py`, `backup_verify.sh`, `scripts/README.md`, `test_cleanup_script.py` e *restore drill* real de 10 tabelas no `postgres:16-alpine`.
+- **Roadmap:** `MVP-20`, `MVP-21` e `MVP-22` marcados honestamente como **`Preparado (aguarda execução real)`** — ainda pendentes do piloto físico humano e do deploy em provedor gratuito.
+
+### Próxima Etapa
+- Executar **Fase 15** (dupla piloto real) e **Fase 16** (deploy gratuito + *restore drill* + tag `v1.0.0-mvp`).
+
+---
+
 ## [0.8.0-audit] — 2026-12-25
 
 ### Fase 14 — Auditoria de Segurança e Qualidade Concluída (`MVP-18`–`MVP-19` · Security Gate F14)

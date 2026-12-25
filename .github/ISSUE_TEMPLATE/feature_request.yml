@@ -29,7 +29,7 @@ body:
     id: traceability
     attributes:
       label: Ligação com RF / RNF / MVP-XX
-      description: Informe os IDs relacionados (ex.: RF-17, RNF-UX, MVP-14) ou indique se é proposta pós-MVP.
+      description: "Informe os IDs relacionados (ex.: RF-17, RNF-UX, MVP-14) ou indique se é proposta pós-MVP."
       placeholder: "Ex.: RF-14, RNF-UX, MVP-11 (ou Pós-MVP)"
     validations:
       required: true

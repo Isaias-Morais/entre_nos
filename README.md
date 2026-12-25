@@ -4,8 +4,8 @@ Aplicação **mobile-first (PWA)** pensada para **exatamente duas pessoas** — 
 
 O principal diferencial é o **reencontro compartilhado com confirmação mútua e evidência de presença validada no servidor**: a contagem de distância só é encerrada quando os dois participam ativamente, evitando cliques unilaterais, manipulações de relógio ou registros duplicados.
 
-> **Status atual do projeto:** **Fase 14 (Auditoria de Segurança e Qualidade — `MVP-18`–`MVP-19`) concluída e verificada pelo Security Gate F14** (`40/40` WCAG AA Claro/Escuro, Argon2id `5x` em `256 MB` sem OOM, `0` CVEs prod npm).  
-> **Próxima etapa:** **Fase 15 — Homologação em Dispositivos Reais (`1 Android + 1 iOS`, `SUS ≥ 75`)** (após aprovação).  
+> **Status atual do projeto:** **RC1 (`0.9.0-rc1`) pronto** — Fases 8–14 concluídas e verificadas; **Fases 15 e 16 preparadas** (aguardando execução real: piloto `1 Android + 1 iOS` e deploy gratuito).  
+> **Próxima etapa:** Executar [PILOT_HOMOLOGATION_F15.md](docs/testing/PILOT_HOMOLOGATION_F15.md) e [DEPLOY_CHECKLIST_F16.md](docs/architecture/DEPLOY_CHECKLIST_F16.md) até a tag `v1.0.0-mvp`.  
 > **Orçamento do MVP:** **R$ 0,00/mês** (100% tecnologias abertas, Container único e rotinas gratuitas).
 
 ---
@@ -67,7 +67,7 @@ entre_nos/                              # Raiz do repositório Git
 └── README.md                           # Este guia inicial
 ```
 
-*(Nota: as Fases 8–14 foram concluídas e verificadas pelos Security Gates F8–F14 — `77/77` pytest em `postgres:16-alpine`, `58/58` Vitest, `40/40` pares WCAG AA Claro/Escuro, stress `ENV=production` `256 MB` sem OOM e `0` CVEs prod npm; a próxima etapa, após aprovação, é a **Fase 15 — Homologação em Dispositivos Reais**.)*
+*(Nota: as Fases 8–14 foram concluídas e verificadas pelos Security Gates F8–F14, e os artefatos de homologação e operação das Fases 15 e 16 estão prontos — workflows `backup-pg.yml`/`cleanup-db.yml`, scripts de limpeza/backup e guias finais — restando apenas a execução real do piloto físico e do deploy gratuito.)*
 
 ---
 
@@ -88,6 +88,7 @@ entre_nos/                              # Raiz do repositório Git
 - [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) — Diagrama de arquitetura, monólito modular sync, `PresenceEvidenceVerifier`, frontend por *features*, caminho crítico e Git Flow.
 - [API.md](docs/architecture/API.md) — Catálogo completo `/api/v1/*`, `/convite#<token>`, envelope de erro JSON (23 códigos) e fluxo `OpenAPI → TypeScript`.
 - [DEPLOYMENT.md](docs/architecture/DEPLOYMENT.md) — Container único Docker multi-stage, dev local com proxy Vite, GitHub Actions (`ci`, `backup-pg`, `cleanup-db`) e RPO/RTO.
+- [DEPLOY_CHECKLIST_F16.md](docs/architecture/DEPLOY_CHECKLIST_F16.md) — Checklist passo a passo de deploy gratuito (`R$ 0,00/mês`), secrets, HTTPS/CSP, rotinas diárias e tag `v1.0.0-mvp`.
 
 ### Design e Experiência
 - [DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md) — Tokens e paletas **Claro + Escuro** (WCAG 2.1 AA/AAA), QR fixo `#000000`/`#FFFFFF`, `theme-init.js`, componentes e prevenção de CLS.
@@ -95,9 +96,11 @@ entre_nos/                              # Raiz do repositório Git
 
 ### Segurança e Privacidade
 - [SECURITY.md](docs/security/SECURITY.md) — Threat model STRIDE, `RFS-01`–`RFS-22`, `RFP-01`–`RFP-07`, `RNFS-01`–`RNFS-13`, pipeline de 11 camadas, prova Alternativa D e Security Gates F8–F16.
+- [AUDIT_F14.md](docs/security/AUDIT_F14.md) — Relatório da Fase 14: headers de produção, stress Argon2id `256 MB` RAM, supply chain, SAST e WCAG 2.1 AA Claro + Escuro (`40/40`).
 
 ### Testes e Qualidade
 - [TEST_PLAN.md](docs/testing/TEST_PLAN.md) — Estratégia incremental F8–F16, suítes `TF`, `DB`, `ARQ`, `CAS`, testes em PostgreSQL real, auditoria UX/A11y e dupla piloto (SUS ≥ 75).
+- [PILOT_HOMOLOGATION_F15.md](docs/testing/PILOT_HOMOLOGATION_F15.md) — Roteiro de homologação real (`1 Android + 1 iOS`), QR brilho baixo no Tema Escuro, 9 cenários cronometrados e questionário SUS.
 
 ---
 

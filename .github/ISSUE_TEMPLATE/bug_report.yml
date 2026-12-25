@@ -57,7 +57,7 @@ body:
     id: device_browser
     attributes:
       label: Dispositivo e navegador
-      description: Informe sistema operacional, modelo/viewport aproximado e navegador (ex.: Android Chrome, iOS Safari 16.4+, in-app browser).
+      description: "Informe sistema operacional, modelo/viewport aproximado e navegador (ex.: Android Chrome, iOS Safari 16.4+, in-app browser)."
       placeholder: "Ex.: iPhone 13 · iOS 17.5 · Safari (390 px)"
     validations:
       required: true

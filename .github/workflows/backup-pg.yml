@@ -1,0 +1,101 @@
+name: PostgreSQL Backup (Daily, Encrypted 14d)
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Encrypted pg_dump (14d retention)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL client and gpg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client gnupg
+
+      - name: Create encrypted backup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DATABASE_URL}" ] || [ -z "${BACKUP_ENCRYPTION_PASSPHRASE}" ]; then
+            echo "Erro: configure os secrets DATABASE_URL e BACKUP_ENCRYPTION_PASSPHRASE." >&2
+            exit 1
+          fi
+          TS="$(date -u +%Y%m%dT%H%M%SZ)"
+          OUT_DIR="${RUNNER_TEMP}/entrenos-backup"
+          mkdir -p "${OUT_DIR}"
+          OUT_FILE="${OUT_DIR}/entrenos-${TS}.sql.gz.gpg"
+          echo "BACKUP_DIR=${OUT_DIR}" >> "${GITHUB_ENV}"
+          echo "BACKUP_FILE=${OUT_FILE}" >> "${GITHUB_ENV}"
+          pg_dump --format=plain --no-owner --no-privileges "${DATABASE_URL}" \
+            | gzip -9 \
+            | gpg --batch --yes --symmetric --cipher-algo AES256 \
+              --passphrase-fd 3 --output "${OUT_FILE}" \
+              3<<<"${BACKUP_ENCRYPTION_PASSPHRASE}"
+          ls -lh "${OUT_FILE}"
+
+      - name: Upload encrypted backup artifact (14 days max - LGPD)
+        uses: actions/upload-artifact@v4
+        with:
+          name: entrenos-pg-backup-${{ github.run_id }}
+          path: ${{ env.BACKUP_FILE }}
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Cleanup temporary backup files on runner
+        if: always()
+        run: |
+          if [ -n "${BACKUP_DIR:-}" ] && [ -d "${BACKUP_DIR}" ]; then
+            rm -rf "${BACKUP_DIR}"
+          fi
+
+  restore-drill:
+    name: Restore Drill (manual dispatch)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    services:
+      postgres-verify:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: entrenos_verify
+          POSTGRES_USER: entrenos
+          POSTGRES_PASSWORD: entrenos_verify_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U entrenos -d entrenos_verify"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client and gpg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client gnupg
+
+      - name: Run scripts/backup_verify.sh
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          VERIFY_DATABASE_URL: postgresql://entrenos:entrenos_verify_ci@127.0.0.1:5432/entrenos_verify
+          BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DATABASE_URL}" ] || [ -z "${BACKUP_ENCRYPTION_PASSPHRASE}" ]; then
+            echo "Erro: configure os secrets DATABASE_URL e BACKUP_ENCRYPTION_PASSPHRASE." >&2
+            exit 1
+          fi
+          bash scripts/backup_verify.sh
