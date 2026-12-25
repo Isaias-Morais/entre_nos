@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "Allow historical CI dummy test SECRET_KEY removed in favor of ephemeral runtime key"
+  condition = "AND"
+  commits = ["f5498981c5773123665101e6a11c16df4a26afc8"]
+  paths = ['''^\.github/workflows/ci\.yml$''']
+  regexTarget = "secret"
+  regexes = ['''^ci_test_secret_key_with_at_least_32_chars_0001$''']
