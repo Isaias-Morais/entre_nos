@@ -31,6 +31,7 @@ _NO_CACHE_PATHS = frozenset(
         "/index.html",
         "/sw.js",
         "/sw-purge.js",
+        "/sw-push.js",
         "/manifest.webmanifest",
         "/theme-init.js",
     }

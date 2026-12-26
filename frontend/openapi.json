@@ -1042,6 +1042,187 @@
         "title": "ProfileResponse",
         "type": "object"
       },
+      "PushConfigResponse": {
+        "description": "Configuração pública Web Push (apenas chave VAPID pública).",
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "vapid_public_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vapid Public Key"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "PushConfigResponse",
+        "type": "object"
+      },
+      "PushPreferencesRequest": {
+        "additionalProperties": false,
+        "description": "Preferência de privacidade na tela de bloqueio.",
+        "properties": {
+          "discreet_mode": {
+            "title": "Discreet Mode",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "discreet_mode"
+        ],
+        "title": "PushPreferencesRequest",
+        "type": "object"
+      },
+      "PushPreferencesResponse": {
+        "description": "Confirmação da preferência de modo discreto.",
+        "properties": {
+          "device_count": {
+            "title": "Device Count",
+            "type": "integer"
+          },
+          "discreet_mode": {
+            "title": "Discreet Mode",
+            "type": "boolean"
+          },
+          "server_now_utc": {
+            "format": "date-time",
+            "title": "Server Now Utc",
+            "type": "string"
+          }
+        },
+        "required": [
+          "discreet_mode",
+          "device_count",
+          "server_now_utc"
+        ],
+        "title": "PushPreferencesResponse",
+        "type": "object"
+      },
+      "PushStatusResponse": {
+        "description": "Status resumido de notificações sem expor endpoints ou chaves.",
+        "properties": {
+          "current_user_devices": {
+            "title": "Current User Devices",
+            "type": "integer"
+          },
+          "discreet_mode": {
+            "title": "Discreet Mode",
+            "type": "boolean"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "partner_has_push": {
+            "title": "Partner Has Push",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "current_user_devices",
+          "partner_has_push",
+          "discreet_mode"
+        ],
+        "title": "PushStatusResponse",
+        "type": "object"
+      },
+      "PushSubscriptionRequest": {
+        "additionalProperties": false,
+        "description": "Payload enviado pelo navegador após `PushManager.subscribe()`.",
+        "properties": {
+          "auth": {
+            "maxLength": 64,
+            "minLength": 8,
+            "title": "Auth",
+            "type": "string"
+          },
+          "discreet_mode": {
+            "default": false,
+            "title": "Discreet Mode",
+            "type": "boolean"
+          },
+          "endpoint": {
+            "maxLength": 1024,
+            "minLength": 12,
+            "title": "Endpoint",
+            "type": "string"
+          },
+          "p256dh": {
+            "maxLength": 160,
+            "minLength": 16,
+            "title": "P256Dh",
+            "type": "string"
+          }
+        },
+        "required": [
+          "endpoint",
+          "p256dh",
+          "auth"
+        ],
+        "title": "PushSubscriptionRequest",
+        "type": "object"
+      },
+      "PushSubscriptionResponse": {
+        "description": "Confirmação de registro da inscrição push.",
+        "properties": {
+          "device_count": {
+            "title": "Device Count",
+            "type": "integer"
+          },
+          "discreet_mode": {
+            "title": "Discreet Mode",
+            "type": "boolean"
+          },
+          "registered": {
+            "title": "Registered",
+            "type": "boolean"
+          },
+          "server_now_utc": {
+            "format": "date-time",
+            "title": "Server Now Utc",
+            "type": "string"
+          }
+        },
+        "required": [
+          "registered",
+          "discreet_mode",
+          "device_count",
+          "server_now_utc"
+        ],
+        "title": "PushSubscriptionResponse",
+        "type": "object"
+      },
+      "PushUnsubscribeRequest": {
+        "additionalProperties": false,
+        "description": "Remoção opcional de um endpoint específico; vazio remove todos do usuário.",
+        "properties": {
+          "endpoint": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 12,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endpoint"
+          }
+        },
+        "title": "PushUnsubscribeRequest",
+        "type": "object"
+      },
       "PutPlannedMeetingRequest": {
         "additionalProperties": false,
         "description": "Payload de criação/atualização otimista da próxima data planejada.",
@@ -1560,6 +1741,58 @@
         "title": "ReunionSessionStatusResponse",
         "type": "object"
       },
+      "SendAffectionRequest": {
+        "additionalProperties": false,
+        "description": "Recadinho efêmero (texto puro, máx. 140 chars; nunca salvo no banco).",
+        "properties": {
+          "message": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "SendAffectionRequest",
+        "type": "object"
+      },
+      "SendAffectionResponse": {
+        "description": "Resultado do disparo efêmero via Web Push.",
+        "properties": {
+          "delivered_devices": {
+            "title": "Delivered Devices",
+            "type": "integer"
+          },
+          "partner_has_push": {
+            "title": "Partner Has Push",
+            "type": "boolean"
+          },
+          "sent": {
+            "title": "Sent",
+            "type": "boolean"
+          },
+          "server_now_utc": {
+            "format": "date-time",
+            "title": "Server Now Utc",
+            "type": "string"
+          },
+          "stale_removed": {
+            "title": "Stale Removed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sent",
+          "partner_has_push",
+          "delivered_devices",
+          "stale_removed",
+          "server_now_utc"
+        ],
+        "title": "SendAffectionResponse",
+        "type": "object"
+      },
       "UpdateProfileRequest": {
         "additionalProperties": false,
         "description": "Payload parcial de atualização de perfil.",
@@ -1701,6 +1934,48 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/affection/send": {
+      "post": {
+        "description": "Dispara recado efêmero via Web Push sem `Depends(get_db)` (HTTP fora do pool).",
+        "operationId": "send_affection_api_v1_affection_send_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendAffectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendAffectionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Send Affection",
+        "tags": [
+          "affection"
+        ]
+      }
+    },
     "/api/v1/auth/login": {
       "post": {
         "description": "Autentica conta sem usar `Depends(get_db)` (pool livre durante Argon2id).",
@@ -2407,6 +2682,174 @@
         "summary": "Export Data",
         "tags": [
           "privacy"
+        ]
+      }
+    },
+    "/api/v1/push/config": {
+      "get": {
+        "description": "Retorna se Web Push está ativo no servidor e a chave pública VAPID.",
+        "operationId": "get_push_config_api_v1_push_config_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushConfigResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Push Config",
+        "tags": [
+          "affection"
+        ]
+      }
+    },
+    "/api/v1/push/preferences": {
+      "patch": {
+        "description": "Atualiza preferência de modo discreto nas notificações.",
+        "operationId": "update_push_preferences_api_v1_push_preferences_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushPreferencesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushPreferencesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Push Preferences",
+        "tags": [
+          "affection"
+        ]
+      }
+    },
+    "/api/v1/push/status": {
+      "get": {
+        "description": "Retorna estado resumido de push do usuário e se o parceiro possui push ativo.",
+        "operationId": "get_push_status_api_v1_push_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Push Status",
+        "tags": [
+          "affection"
+        ]
+      }
+    },
+    "/api/v1/push/subscriptions": {
+      "delete": {
+        "description": "Remove a inscrição deste dispositivo ou todas as inscrições da conta.",
+        "operationId": "delete_push_subscription_api_v1_push_subscriptions_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/PushUnsubscribeRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Push Subscription",
+        "tags": [
+          "affection"
+        ]
+      },
+      "post": {
+        "description": "Cadastra ou atualiza a inscrição Web Push do dispositivo atual.",
+        "operationId": "register_push_subscription_api_v1_push_subscriptions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushSubscriptionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushSubscriptionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register Push Subscription",
+        "tags": [
+          "affection"
         ]
       }
     },

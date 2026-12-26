@@ -66,7 +66,7 @@
 | **MVP-21** | Escolher provedor PaaS/PostgreSQL gratuito (sem cartão se possível), publicar **Container único (`R$ 0,00/mês`)** com HTTPS/TLS `1.2+`/HSTS, variáveis de segredo e alertas de cota **`70% / 80%`**. | `RNF-OPE-01..04`, `ADR-011`, `ADR-012` | M | **Preparado** *(aguarda execução real)* |
 | **MVP-22** | Ativar workflows **GitHub Actions**: `pg_dump` diário criptografado (`14 d`, `RPO ≤ 24 h / RTO ≤ 2 h`) + limpezas (`48 h` / `7 d` / `30 d`), executar `1` *restore drill* e fechar `docs/CHANGELOG.md` (tag `v1.0.0-mvp`). | `RNF-OPE-02`, `RNF-DOC-03`, `ADR-012` | M | **Preparado** *(aguarda execução real)* |
 
-> **Pós-MVP — Fases 17–18 *(fora deste backlog)*:** monitoramento contínuo e evolução; avaliação de **Capacitor + Bluetooth BLE nativo** (`BleHandshakeVerifier`) caso validado pelo uso real; **distância aproximada em km por cidade/região manual** (*opt-in*, sem GPS em tempo real, preservando a Regra 10 e custo R$ 0,00/mês); **troca de senha autenticada (sem SMTP)**; **Web Push**; recuperação de senha por e-mail (se houver serviço sustentável); widgets e ampliação de copy para amigos/familiares.
+> **Pós-MVP — Fases 17–18 *(fora deste backlog)*:** monitoramento contínuo e evolução; avaliação de **Capacitor + Bluetooth BLE nativo** (`BleHandshakeVerifier`) caso validado pelo uso real; **distância aproximada em km por cidade/região manual** (*opt-in*, sem GPS em tempo real, preservando a Regra 10 e custo R$ 0,00/mês); **troca de senha autenticada (sem SMTP)**; **Web Push**; verificação de e-mail e recuperação/troca de senha via API gratuita ([ADR-019](../DECISIONS/ADR-019-verificacao-email-e-recuperacao-senha.md)); widgets e ampliação de copy para amigos/familiares.
 
 ---
 

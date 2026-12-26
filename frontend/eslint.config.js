@@ -87,12 +87,15 @@ export default tseslint.config(
     },
   },
   {
-    files: ['public/sw-purge.js'],
+    files: ['public/sw-purge.js', 'public/sw-push.js'],
     extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 2018,
       sourceType: 'script',
       globals: globals.serviceworker,
+    },
+    rules: {
+      'no-unused-vars': ['error', { caughtErrors: 'none' }],
     },
   },
   {

@@ -4,6 +4,11 @@ import type {
   EndPairResponse,
   HomeResponse,
   ProfileResponse,
+  PushConfigResponse,
+  PushPreferencesResponse,
+  PushStatusResponse,
+  PushSubscriptionRequest,
+  PushSubscriptionResponse,
   UpdateProfileRequest,
 } from '@/shared/api';
 
@@ -53,4 +58,39 @@ export function deleteAccount(
   return apiClient.post<void>('/api/v1/privacy/delete-account', payload, {
     idempotencyKey,
   });
+}
+
+export function getPushConfig(signal?: AbortSignal): Promise<PushConfigResponse> {
+  return apiClient.get<PushConfigResponse>('/api/v1/push/config', { signal });
+}
+
+export function getPushStatusForPrivacy(
+  signal?: AbortSignal,
+): Promise<PushStatusResponse> {
+  return apiClient.get<PushStatusResponse>('/api/v1/push/status', { signal });
+}
+
+export function savePushSubscription(
+  payload: PushSubscriptionRequest,
+): Promise<PushSubscriptionResponse> {
+  return apiClient.post<PushSubscriptionResponse>(
+    '/api/v1/push/subscriptions',
+    payload,
+  );
+}
+
+export function updatePushPreferences(
+  discreetMode: boolean,
+): Promise<PushPreferencesResponse> {
+  return apiClient.patch<PushPreferencesResponse>(
+    '/api/v1/push/preferences',
+    { discreet_mode: discreetMode },
+  );
+}
+
+export function removePushSubscription(endpoint?: string | null): Promise<void> {
+  return apiClient.delete<void>(
+    '/api/v1/push/subscriptions',
+    endpoint ? { endpoint } : undefined,
+  );
 }

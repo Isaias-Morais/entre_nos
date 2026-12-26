@@ -344,3 +344,57 @@ export interface DeleteAccountRequest {
   current_password: string;
   confirm_irreversible: true;
 }
+
+/* ---------------- Push & Affection ---------------- */
+
+export interface PushConfigResponse {
+  enabled: boolean;
+  vapid_public_key: string | null;
+}
+
+export interface PushStatusResponse {
+  enabled: boolean;
+  current_user_devices: number;
+  partner_has_push: boolean;
+  discreet_mode: boolean;
+}
+
+export interface PushSubscriptionRequest {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  discreet_mode: boolean;
+}
+
+export interface PushSubscriptionResponse {
+  registered: boolean;
+  discreet_mode: boolean;
+  device_count: number;
+  server_now_utc: string;
+}
+
+export interface PushPreferencesRequest {
+  discreet_mode: boolean;
+}
+
+export interface PushPreferencesResponse {
+  discreet_mode: boolean;
+  device_count: number;
+  server_now_utc: string;
+}
+
+export interface PushUnsubscribeRequest {
+  endpoint?: string | null;
+}
+
+export interface SendAffectionRequest {
+  message: string;
+}
+
+export interface SendAffectionResponse {
+  sent: boolean;
+  partner_has_push: boolean;
+  delivered_devices: number;
+  stale_removed: number;
+  server_now_utc: string;
+}

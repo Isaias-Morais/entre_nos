@@ -1,6 +1,7 @@
-"""Registro consolidado dos 10 modelos ORM para descoberta pelo Alembic."""
+"""Registro consolidado dos 11 modelos ORM para descoberta pelo Alembic."""
 
 from app.db.idempotency_model import IdempotencyKey
+from app.modules.affection.models import PushSubscription
 from app.modules.auth.models import User, UserSession
 from app.modules.meetings.models import PlannedMeeting
 from app.modules.pairs.models import Invite, Pair, PairMember
@@ -12,6 +13,7 @@ __all__ = [
     "Pair",
     "PairMember",
     "PlannedMeeting",
+    "PushSubscription",
     "Reunion",
     "ReunionQrToken",
     "ReunionSession",

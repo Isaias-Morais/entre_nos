@@ -44,6 +44,15 @@ export {
   type ExportPair,
   type PrivacyExportResponse,
   type DeleteAccountRequest,
+  type PushConfigResponse,
+  type PushStatusResponse,
+  type PushSubscriptionRequest,
+  type PushSubscriptionResponse,
+  type PushPreferencesRequest,
+  type PushPreferencesResponse,
+  type PushUnsubscribeRequest,
+  type SendAffectionRequest,
+  type SendAffectionResponse,
 } from './types';
 export {
   ERROR_CODE_MESSAGES,

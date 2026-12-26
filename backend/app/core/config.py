@@ -33,6 +33,18 @@ class Settings(BaseSettings):
     trusted_proxy_ips: str = "127.0.0.1"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     privacy_policy_version: str = "2026-12-24"
+    vapid_public_key: str = ""
+    vapid_private_key: str = ""
+    vapid_subject: str = ""
+
+    @property
+    def push_enabled(self) -> bool:
+        """Retorna True quando o par VAPID + subject estão completamente configurados."""
+        return bool(
+            self.vapid_public_key.strip()
+            and self.vapid_private_key.strip()
+            and self.vapid_subject.strip()
+        )
 
     @model_validator(mode="after")
     def validate_runtime_constraints(self) -> Self:
@@ -75,6 +87,29 @@ class Settings(BaseSettings):
             if not self.app_origin.startswith("https://"):
                 msg = "Em produção, app_origin deve começar com https://."
                 raise ValueError(msg)
+
+        vapid_fields = (
+            self.vapid_public_key.strip(),
+            self.vapid_private_key.strip(),
+            self.vapid_subject.strip(),
+        )
+        if any(vapid_fields) and not all(vapid_fields):
+            msg = (
+                "Configuração Web Push incompleta: informe VAPID_PUBLIC_KEY, "
+                "VAPID_PRIVATE_KEY e VAPID_SUBJECT juntos ou deixe todos vazios."
+            )
+            raise ValueError(msg)
+
+        if all(vapid_fields):
+            subject = self.vapid_subject.strip()
+            if not (subject.startswith("mailto:") or subject.startswith("https://")):
+                msg = "vapid_subject deve começar com mailto: ou https://."
+                raise ValueError(msg)
+            if self.env == "production":
+                for marker in _KEY_PLACEHOLDER_MARKERS:
+                    if marker in self.vapid_private_key.upper():
+                        msg = "Em produção, vapid_private_key não pode conter placeholder."
+                        raise ValueError(msg)
 
         return self
 

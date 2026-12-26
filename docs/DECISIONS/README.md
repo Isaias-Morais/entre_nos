@@ -6,7 +6,7 @@ Todos os ADRs abaixo seguem o padrão de **5 campos obrigatórios (`RNF-DOC-02`)
 
 ---
 
-## Índice Oficial (`ADR-001` a `ADR-018`)
+## Índice Oficial (`ADR-001` a `ADR-020`)
 
 | ID | Título | Status | Fase de Origem |
 | :--- | :--- | :---: | :---: |
@@ -28,3 +28,5 @@ Todos os ADRs abaixo seguem o padrão de **5 campos obrigatórios (`RNF-DOC-02`)
 | [ADR-016](./ADR-016-interface-desacoplada-presenca.md) | Interface desacoplada de evidência de presença (`PresenceEvidenceVerifier`) | Aceito | Fase 5 |
 | [ADR-017](./ADR-017-frontend-features-e-service-worker.md) | Arquitetura frontend por *features*, TanStack Query e SW `NetworkOnly` | Aceito | Fase 5 |
 | [ADR-018](./ADR-018-rate-limiter-hibrido-custo-zero.md) | Rate limiter híbrido custo zero (LRU em memória + PostgreSQL) | Aceito | Fase 5 |
+| [ADR-019](./ADR-019-verificacao-email-e-recuperacao-senha.md) | Verificação de e-mail e recuperação/troca de senha (Brevo HTTPS API v3) | Proposto (Pós-MVP) | Pós-MVP |
+| [ADR-020](./ADR-020-carinhos-efemeros-web-push.md) | Carinhos efêmeros via Web Push (VAPID, zero mensagens no Supabase) | Aceito | Pós-MVP (`v1.1`) |

@@ -63,9 +63,10 @@ REQUIRED_TABLES=(
   reunion_qr_tokens
   reunions
   idempotency_keys
+  push_subscriptions
 )
 
-echo "[backup_verify] Verificando presença das 10 tabelas oficiais..."
+echo "[backup_verify] Verificando presença das 11 tabelas oficiais..."
 MISSING=0
 for table in "${REQUIRED_TABLES[@]}"; do
   EXISTS="$(psql -tAc "SELECT to_regclass('public.${table}') IS NOT NULL;" "$VERIFY_DSN" | tr -d '[:space:]')"
@@ -79,4 +80,4 @@ if [[ "$MISSING" -ne 0 ]]; then
   exit 1
 fi
 
-echo "[backup_verify] OK: backup criptografado e restore drill validaram todas as 10 tabelas."
+echo "[backup_verify] OK: backup criptografado e restore drill validaram todas as 11 tabelas."

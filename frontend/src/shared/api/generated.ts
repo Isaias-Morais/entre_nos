@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/api/v1/affection/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send Affection
+         * @description Dispara recado efêmero via Web Push sem `Depends(get_db)` (HTTP fora do pool).
+         */
+        post: operations["send_affection_api_v1_affection_send_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/login": {
         parameters: {
             query?: never;
@@ -327,6 +347,90 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/push/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Push Config
+         * @description Retorna se Web Push está ativo no servidor e a chave pública VAPID.
+         */
+        get: operations["get_push_config_api_v1_push_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/push/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Push Preferences
+         * @description Atualiza preferência de modo discreto nas notificações.
+         */
+        patch: operations["update_push_preferences_api_v1_push_preferences_patch"];
+        trace?: never;
+    };
+    "/api/v1/push/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Push Status
+         * @description Retorna estado resumido de push do usuário e se o parceiro possui push ativo.
+         */
+        get: operations["get_push_status_api_v1_push_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/push/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register Push Subscription
+         * @description Cadastra ou atualiza a inscrição Web Push do dispositivo atual.
+         */
+        post: operations["register_push_subscription_api_v1_push_subscriptions_post"];
+        /**
+         * Delete Push Subscription
+         * @description Remove a inscrição deste dispositivo ou todas as inscrições da conta.
+         */
+        delete: operations["delete_push_subscription_api_v1_push_subscriptions_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -963,6 +1067,95 @@ export interface components {
             user: components["schemas"]["UserResponse"];
         };
         /**
+         * PushConfigResponse
+         * @description Configuração pública Web Push (apenas chave VAPID pública).
+         */
+        PushConfigResponse: {
+            /** Enabled */
+            enabled: boolean;
+            /** Vapid Public Key */
+            vapid_public_key?: string | null;
+        };
+        /**
+         * PushPreferencesRequest
+         * @description Preferência de privacidade na tela de bloqueio.
+         */
+        PushPreferencesRequest: {
+            /** Discreet Mode */
+            discreet_mode: boolean;
+        };
+        /**
+         * PushPreferencesResponse
+         * @description Confirmação da preferência de modo discreto.
+         */
+        PushPreferencesResponse: {
+            /** Device Count */
+            device_count: number;
+            /** Discreet Mode */
+            discreet_mode: boolean;
+            /**
+             * Server Now Utc
+             * Format: date-time
+             */
+            server_now_utc: string;
+        };
+        /**
+         * PushStatusResponse
+         * @description Status resumido de notificações sem expor endpoints ou chaves.
+         */
+        PushStatusResponse: {
+            /** Current User Devices */
+            current_user_devices: number;
+            /** Discreet Mode */
+            discreet_mode: boolean;
+            /** Enabled */
+            enabled: boolean;
+            /** Partner Has Push */
+            partner_has_push: boolean;
+        };
+        /**
+         * PushSubscriptionRequest
+         * @description Payload enviado pelo navegador após `PushManager.subscribe()`.
+         */
+        PushSubscriptionRequest: {
+            /** Auth */
+            auth: string;
+            /**
+             * Discreet Mode
+             * @default false
+             */
+            discreet_mode: boolean;
+            /** Endpoint */
+            endpoint: string;
+            /** P256Dh */
+            p256dh: string;
+        };
+        /**
+         * PushSubscriptionResponse
+         * @description Confirmação de registro da inscrição push.
+         */
+        PushSubscriptionResponse: {
+            /** Device Count */
+            device_count: number;
+            /** Discreet Mode */
+            discreet_mode: boolean;
+            /** Registered */
+            registered: boolean;
+            /**
+             * Server Now Utc
+             * Format: date-time
+             */
+            server_now_utc: string;
+        };
+        /**
+         * PushUnsubscribeRequest
+         * @description Remoção opcional de um endpoint específico; vazio remove todos do usuário.
+         */
+        PushUnsubscribeRequest: {
+            /** Endpoint */
+            endpoint?: string | null;
+        };
+        /**
          * PutPlannedMeetingRequest
          * @description Payload de criação/atualização otimista da próxima data planejada.
          */
@@ -1207,6 +1400,33 @@ export interface components {
             status: string;
         };
         /**
+         * SendAffectionRequest
+         * @description Recadinho efêmero (texto puro, máx. 140 chars; nunca salvo no banco).
+         */
+        SendAffectionRequest: {
+            /** Message */
+            message: string;
+        };
+        /**
+         * SendAffectionResponse
+         * @description Resultado do disparo efêmero via Web Push.
+         */
+        SendAffectionResponse: {
+            /** Delivered Devices */
+            delivered_devices: number;
+            /** Partner Has Push */
+            partner_has_push: boolean;
+            /** Sent */
+            sent: boolean;
+            /**
+             * Server Now Utc
+             * Format: date-time
+             */
+            server_now_utc: string;
+            /** Stale Removed */
+            stale_removed: number;
+        };
+        /**
          * UpdateProfileRequest
          * @description Payload parcial de atualização de perfil.
          */
@@ -1272,6 +1492,39 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    send_affection_api_v1_affection_send_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendAffectionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SendAffectionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     login_api_v1_auth_login_post: {
         parameters: {
             query?: never;
@@ -1782,6 +2035,143 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PrivacyExportResponse"];
+                };
+            };
+        };
+    };
+    get_push_config_api_v1_push_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushConfigResponse"];
+                };
+            };
+        };
+    };
+    update_push_preferences_api_v1_push_preferences_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushPreferencesRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushPreferencesResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_push_status_api_v1_push_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushStatusResponse"];
+                };
+            };
+        };
+    };
+    register_push_subscription_api_v1_push_subscriptions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushSubscriptionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushSubscriptionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_push_subscription_api_v1_push_subscriptions_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PushUnsubscribeRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

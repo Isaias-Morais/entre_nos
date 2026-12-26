@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from app.core.security import sha256_hex
 from app.db.idempotency_model import IdempotencyKey
 from app.db.session import SessionLocal, get_engine, server_now
+from app.modules.affection.models import PushSubscription
 from app.modules.auth.models import User, UserSession
 from app.modules.meetings.models import PlannedMeeting
 from app.modules.pairs.models import Invite, Pair, PairMember
@@ -40,6 +41,7 @@ EXPECTED_TABLES = {
     "reunion_qr_tokens",
     "reunions",
     "idempotency_keys",
+    "push_subscriptions",
 }
 
 
@@ -766,6 +768,7 @@ def test_db05_alternativa_d_unilateral_and_bilateral(
             ReunionQrToken,
             Reunion,
             IdempotencyKey,
+            PushSubscription,
         ):
             remaining = db.execute(select(model)).first()
             assert remaining is None, (

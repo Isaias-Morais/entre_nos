@@ -94,11 +94,11 @@ describe('PWA / Service Worker config', () => {
     expect(indexHtml).toMatch(/<script\s+src="\/theme-init\.js"\s*><\/script>/i);
   });
 
-  it('vite.config.ts mantém injectRegister: null, NetworkOnly e importScripts sw-purge.js', () => {
+  it('vite.config.ts mantém injectRegister: null, NetworkOnly e importScripts sw-purge.js + sw-push.js', () => {
     const configSource = readFileSync(path.join(frontendRoot, 'vite.config.ts'), 'utf-8');
     expect(configSource).toMatch(/injectRegister:\s*null/);
     expect(configSource).toMatch(/handler:\s*'NetworkOnly'/);
-    expect(configSource).toMatch(/importScripts:\s*\['sw-purge\.js'\]/);
+    expect(configSource).toMatch(/importScripts:\s*\['sw-purge\.js',\s*'sw-push\.js'\]/);
     expect(configSource).toMatch(/navigateFallbackDenylist:/);
   });
 });

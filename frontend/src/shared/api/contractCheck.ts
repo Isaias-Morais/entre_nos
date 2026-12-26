@@ -27,6 +27,13 @@ import type {
   PreviousPairsResponse,
   PrivacyExportResponse,
   ProfileResponse,
+  PushConfigResponse,
+  PushPreferencesRequest,
+  PushPreferencesResponse,
+  PushStatusResponse,
+  PushSubscriptionRequest,
+  PushSubscriptionResponse,
+  PushUnsubscribeRequest,
   PutPlannedMeetingRequest,
   RegisterRequest,
   ReunionCancelResponse,
@@ -36,6 +43,8 @@ import type {
   ReunionListResponse,
   ReunionSessionStartResponse,
   ReunionSessionStatusResponse,
+  SendAffectionRequest,
+  SendAffectionResponse,
   UpdateProfileRequest,
   UserResponse,
 } from './types';
@@ -119,6 +128,17 @@ type _ContractChecks = VerifyAll<[
   CheckResponse<Schemas['ExportPair'], ExportPair>,
   CheckResponse<Schemas['PrivacyExportResponse'], PrivacyExportResponse>,
   CheckRequest<DeleteAccountRequest, Schemas['DeleteAccountRequest']>,
+
+  /* Push & Affection */
+  CheckResponse<Schemas['PushConfigResponse'], PushConfigResponse>,
+  CheckResponse<Schemas['PushStatusResponse'], PushStatusResponse>,
+  CheckRequest<PushSubscriptionRequest, Schemas['PushSubscriptionRequest']>,
+  CheckResponse<Schemas['PushSubscriptionResponse'], PushSubscriptionResponse>,
+  CheckRequest<PushPreferencesRequest, Schemas['PushPreferencesRequest']>,
+  CheckResponse<Schemas['PushPreferencesResponse'], PushPreferencesResponse>,
+  CheckRequest<PushUnsubscribeRequest, Schemas['PushUnsubscribeRequest']>,
+  CheckRequest<SendAffectionRequest, Schemas['SendAffectionRequest']>,
+  CheckResponse<Schemas['SendAffectionResponse'], SendAffectionResponse>,
 ]>;
 
 export type { _ContractChecks };

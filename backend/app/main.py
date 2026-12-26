@@ -16,6 +16,7 @@ from app.core.errors import AppError, ErrorCode, register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import register_middlewares
 from app.db.session import dispose_engine, get_engine
+from app.modules.affection.router import router as affection_router
 from app.modules.auth.router import router as auth_router
 from app.modules.meetings.router import router as meetings_router
 from app.modules.pairs.router import router as pairs_router
@@ -25,7 +26,14 @@ from app.modules.reunions.router import router as reunions_router
 _API_FALLBACK_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"]
 _DEFAULT_STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
 _NO_CACHE_STATIC_FILES = frozenset(
-    {"sw.js", "sw-purge.js", "manifest.webmanifest", "theme-init.js", "index.html"}
+    {
+        "sw.js",
+        "sw-purge.js",
+        "sw-push.js",
+        "manifest.webmanifest",
+        "theme-init.js",
+        "index.html",
+    }
 )
 
 
@@ -97,6 +105,7 @@ def create_app(static_dir_override: Path | None = None) -> FastAPI:
     application.include_router(meetings_router)
     application.include_router(reunions_router)
     application.include_router(privacy_router)
+    application.include_router(affection_router)
 
     @application.api_route(
         "/api",

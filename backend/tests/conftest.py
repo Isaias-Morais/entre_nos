@@ -33,6 +33,7 @@ _PSYCOPG_PREFIX = "postgresql+psycopg://"
 _TEST_SECRET_KEY = "k" * 48
 
 ALL_TABLES_TRUNCATE_ORDER = (
+    "push_subscriptions",
     "reunion_qr_tokens",
     "reunions",
     "reunion_sessions",

@@ -21,6 +21,7 @@ def _build_fake_dist(tmp_path: Path) -> Path:
     (dist_dir / "theme-init.js").write_text("/* theme-init */\n", encoding="utf-8")
     (dist_dir / "sw.js").write_text("/* sw */\n", encoding="utf-8")
     (dist_dir / "sw-purge.js").write_text("/* sw-purge */\n", encoding="utf-8")
+    (dist_dir / "sw-push.js").write_text("/* sw-push */\n", encoding="utf-8")
     (dist_dir / "manifest.webmanifest").write_text(
         '{"name":"Entre Nós"}',
         encoding="utf-8",
@@ -75,6 +76,7 @@ def test_root_static_files_have_no_cache(tmp_path: Path) -> None:
             "/theme-init.js",
             "/sw.js",
             "/sw-purge.js",
+            "/sw-push.js",
             "/manifest.webmanifest",
         ):
             response = client.get(path)

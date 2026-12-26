@@ -19,6 +19,7 @@ import {
   SecondaryButton,
   StatusBanner,
 } from '@/shared/ui';
+import { AffectionCard } from './AffectionCard';
 import { getHome } from './api';
 import { CountdownHero } from './CountdownHero';
 import { EditMeetingModal } from './EditMeetingModal';
@@ -296,6 +297,13 @@ export function HomePage() {
             </div>
           )}
         </Card>
+
+        <AffectionCard
+          partnerDisplayName={partnerName}
+          isOffline={!isOnline}
+          localTimeZone={clock.getLocalTimeZone()}
+          formatTimeOnly={clock.formatTimeOnly}
+        />
 
         <div className="mt-auto flex flex-col gap-2 pt-2">
           <PrimaryButton

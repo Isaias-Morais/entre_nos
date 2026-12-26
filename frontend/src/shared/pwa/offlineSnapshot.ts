@@ -1,3 +1,5 @@
+import { clearLastLocalNote } from './lastNote';
+
 export const OFFLINE_SNAPSHOT_STORAGE_KEY = 'entre-nos-offline-snapshot';
 
 /**
@@ -87,6 +89,7 @@ export function clearOfflineSnapshot(): void {
  */
 export async function purgeUserCaches(): Promise<void> {
   clearOfflineSnapshot();
+  await clearLastLocalNote();
 
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
     return;

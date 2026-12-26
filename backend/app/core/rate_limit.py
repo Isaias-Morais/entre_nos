@@ -275,6 +275,28 @@ ACCOUNT_DELETE_IP_LIMIT = RateLimitRule(
     window_seconds=15 * 60,
 )
 
+PUSH_WRITE_USER_LIMIT = RateLimitRule(
+    name="push_write_user",
+    max_requests=15,
+    window_seconds=10 * 60,
+)
+PUSH_WRITE_IP_LIMIT = RateLimitRule(
+    name="push_write_ip",
+    max_requests=30,
+    window_seconds=10 * 60,
+)
+
+AFFECTION_SEND_USER_LIMIT = RateLimitRule(
+    name="affection_send_user",
+    max_requests=6,
+    window_seconds=60,
+)
+AFFECTION_SEND_IP_LIMIT = RateLimitRule(
+    name="affection_send_ip",
+    max_requests=12,
+    window_seconds=60,
+)
+
 RATE_LIMIT_RULES: dict[str, RateLimitRule] = {
     rule.name: rule
     for rule in (
@@ -303,6 +325,10 @@ RATE_LIMIT_RULES: dict[str, RateLimitRule] = {
         PAIR_END_IP_LIMIT,
         ACCOUNT_DELETE_FAIL_USER_LIMIT,
         ACCOUNT_DELETE_IP_LIMIT,
+        PUSH_WRITE_USER_LIMIT,
+        PUSH_WRITE_IP_LIMIT,
+        AFFECTION_SEND_USER_LIMIT,
+        AFFECTION_SEND_IP_LIMIT,
     )
 }
 

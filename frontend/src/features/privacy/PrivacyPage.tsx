@@ -17,7 +17,11 @@ import {
   useAuthSession,
 } from '@/shared/api';
 import { getLocalTimeZone, isValidTimeZone } from '@/shared/clock';
-import { clearOfflineSnapshot, useOnlineStatus } from '@/shared/pwa';
+import {
+  clearOfflineSnapshot,
+  unsubscribeBrowserPush,
+  useOnlineStatus,
+} from '@/shared/pwa';
 import { ThemeSelector } from '@/shared/theme';
 import {
   AppShell,
@@ -35,8 +39,10 @@ import {
   exportPrivacyData,
   getHomeForPrivacy,
   logoutAccount,
+  removePushSubscription,
   updateProfile,
 } from './api';
+import { NotificationsCard } from './NotificationsCard';
 import { PRIVACY_TIMEZONE_OPTIONS } from './timezones';
 
 export function PrivacyPage() {
@@ -140,6 +146,10 @@ export function PrivacyPage() {
   const handleLogout = async () => {
     setLoggingOut(true);
     try {
+      const endpoint = await unsubscribeBrowserPush();
+      if (isOnline && endpoint) {
+        await removePushSubscription(endpoint).catch(() => undefined);
+      }
       if (isOnline) {
         await logoutAccount();
       }
@@ -347,6 +357,9 @@ export function PrivacyPage() {
           <h2 className="text-base font-semibold text-primary">Aparência</h2>
           <ThemeSelector />
         </Card>
+
+        {/* Notificações de carinho (Web Push efêmero) */}
+        <NotificationsCard isOnline={isOnline} />
 
         {/* Privacidade e seus dados (≤ 1 tela) */}
         <Card className="space-y-3">

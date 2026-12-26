@@ -21,6 +21,7 @@ export default defineConfig({
       includeAssets: [
         'theme-init.js',
         'sw-purge.js',
+        'sw-push.js',
         'qr-scanner-worker.js',
         'icons/icon-192.png',
         'icons/icon-512.png',
@@ -58,7 +59,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api(?:\/|$)/, /^\/healthz$/, /^\/readyz$/],
-        importScripts: ['sw-purge.js'],
+        importScripts: ['sw-purge.js', 'sw-push.js'],
         runtimeCaching: [
           {
             urlPattern: API_NETWORK_ONLY_MATCHER,
