@@ -54,7 +54,7 @@ entre_nos/                              # Raiz do repositório Git
 │   ├── design/                         # Design System (Claro + Escuro WCAG), wireframes, microcopy
 │   ├── security/                       # Threat model, RFS/RNFS, Alternativa D, Security Gates
 │   ├── testing/                        # Plano de testes (TF, DB, ARQ, CAS, UX/A11y, piloto SUS)
-│   ├── DECISIONS/                      # ADR-001 a ADR-018 (incluindo ADR-013 atualizado)
+│   ├── DECISIONS/                      # ADR-001 a ADR-020 (incluindo ADR-013 atualizado)
 │   └── CHANGELOG.md                    # Histórico datado de entregas e decisões por fase
 ├── backend/                            # Monólito modular FastAPI + SQLAlchemy + Alembic (Fase 9)
 ├── frontend/                           # PWA React + TS + Vite + Tailwind + theme-init.js (Fase 10)
@@ -75,7 +75,7 @@ entre_nos/                              # Raiz do repositório Git
 
 ### Governança e Histórico
 - [CHANGELOG.md](docs/CHANGELOG.md) — Linha do tempo das Fases 1–7, adendo do Tema Escuro (`ADR-013`) e decisões aprovadas.
-- [DECISIONS/README.md](docs/DECISIONS/README.md) — Índice completo dos 18 Registros de Decisão Arquitetural (`ADR-001` a `ADR-018`).
+- [DECISIONS/README.md](docs/DECISIONS/README.md) — Índice completo dos 20 Registros de Decisão Arquitetural (`ADR-001` a `ADR-020`).
 
 ### Produto
 - [PRODUCT_VISION.md](docs/product/PRODUCT_VISION.md) — Problema, público-alvo, proposta de valor, MVP vs. não-escopo e rastreabilidade inicial.
