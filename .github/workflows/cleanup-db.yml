@@ -21,6 +21,7 @@ concurrency:
 jobs:
   cleanup-expired:
     name: Clean expired ephemeral rows
+    if: github.event_name == 'workflow_dispatch' || vars.PROD_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
