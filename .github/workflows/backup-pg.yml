@@ -15,6 +15,7 @@ concurrency:
 jobs:
   backup:
     name: Encrypted pg_dump (14d retention)
+    if: github.event_name == 'workflow_dispatch' || vars.PROD_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Install PostgreSQL client and gpg
